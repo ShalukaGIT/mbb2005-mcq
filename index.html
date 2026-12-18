@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MBB 2005 — Agricultural Biotechnology MCQ Practice</title>
+  <meta name="description" content="130 undergraduate MCQs with 20 visual diagrams and quick catch-up cards covering MBB 2005 (Nodes 01–10)." />
+  <meta property="og:title" content="MBB 2005 — Agricultural Biotechnology MCQ Practice" />
+  <meta property="og:description" content="130 mobile-first MCQs with 20 calm visual diagrams and quick catch-up cards." />
+  <meta property="og:image" content="https://shalukagit.github.io/mbb2005-mcq/images/title-card.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#eef4ef" />
+  <style>
+    :root {
+      --bg: #eef4ef;
+      --surface: #f8fbf8;
+      --card: #ffffff;
+      --soft-green: #e4efe6;
+      --border: #cfe0d3;
+      --border-strong: #9ab9a4;
+      --accent: #3d6b52;
+      --accent-dark: #2a4d3a;
+      --text: #1c3125;
+      --muted: #54705f;
+      --correct-bg: #dff0e4;
+      --correct-border: #3d7a57;
+      --wrong-bg: #f6e7e3;
+      --wrong-border: #b86c5a;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      min-height: 100dvh;
+    }
+
+    .app {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 12px 14px calc(24px + env(safe-area-inset-bottom));
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Start / Title Screen */
+    .start-screen {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 8px;
+    }
+
+    .title-card-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(31, 53, 40, 0.05);
+    }
+
+    .title-card-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .select-box {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 25px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #cbdacc;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .slider:before {
+      content: "";
+      position: absolute;
+      height: 19px;
+      width: 19px;
+      left: 3px;
+      bottom: 3px;
+      background: #ffffff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .switch input:checked + .slider {
+      background: var(--accent);
+    }
+
+    .switch input:checked + .slider:before {
+      transform: translateX(19px);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+      background: var(--accent-dark);
+    }
+
+    .btn-ghost {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .meta-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-align: center;
+      margin: 0;
+    }
+
+    /* Quiz HUD */
+    .quiz-screen {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      padding: 4px 0 6px;
+      z-index: 10;
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .home-pill {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--accent-dark);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .progress-text {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #d7e5da;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .topic-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--soft-green);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .q-image {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: block;
+      background: #f5f9f6;
+      cursor: zoom-in;
+    }
+
+    .q-text {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.48;
+      color: var(--text);
+    }
+
+    /* Four Answer Boxes */
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .opt-box {
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.93rem;
+      line-height: 1.42;
+      transition: border-color 0.15s, background 0.15s, transform 0.08s;
+    }
+
+    .opt-box:active:not(:disabled) {
+      transform: scale(0.992);
+      background: var(--surface);
+    }
+
+    .opt-box:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--soft-green);
+      color: var(--accent-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .opt-box.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+    }
+
+    .opt-box.is-correct .opt-letter {
+      background: var(--correct-border);
+      color: #ffffff;
+    }
+
+    .opt-box.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .opt-box.is-wrong .opt-letter {
+      background: var(--wrong-border);
+      color: #ffffff;
+    }
+
+    .opt-box.is-dimmed {
+      opacity: 0.58;
+    }
+
+    /* Quick Catch-Up Card (text-only, zero clip art) */
+    .catchup-card {
+      display: none;
+      background: var(--soft-green);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      flex-direction: column;
+      gap: 8px;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    .catchup-card.visible {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .catchup-head {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+    }
+
+    .catchup-body {
+      margin: 0;
+      font-size: 0.91rem;
+      line-height: 1.48;
+      color: var(--text);
+    }
+
+    .nav-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .nav-row .btn-ghost {
+      flex: 0 0 auto;
+    }
+
+    .nav-row .btn-primary {
+      flex: 1;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+    }
+
+    /* Completion Screen */
+    .done-screen {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 12px;
+    }
+
+    .done-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    /* Lightbox for diagrams on small phones */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 36, 26, 0.84);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 90dvh;
+      border-radius: 12px;
+      background: #f5f9f6;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- START SCREEN -->
+    <section id="startScreen" class="start-screen">
+      <div class="title-card-wrap">
+        <img src="images/title-card.jpg" alt="MBB 2005 Agricultural Biotechnology MCQ Practice" />
+      </div>
+
+      <div class="panel">
+        <label class="panel-label" for="nodeFilter">Topic Scope</label>
+        <select id="nodeFilter" class="select-box">
+          <option value="ALL">All Nodes (01–10) — 130 MCQs</option>
+          <option value="01">Node 01 — Essential Nutrients &amp; Plant Metabolism (12)</option>
+          <option value="02">Node 02 — Light &amp; Dark Reactions of Photosynthesis (12)</option>
+          <option value="03">Node 03 — Photorespiration &amp; C3, C4, CAM (10)</option>
+          <option value="04">Node 04 — Glycolysis, TCA Cycle &amp; PPP (14)</option>
+          <option value="05">Node 05 — Role of Plant Hormones (10)</option>
+          <option value="06">Node 06 — Major Classes of Secondary Metabolites (14)</option>
+          <option value="07">Node 07 — Plant-Microbial Interactions &amp; Defence (16)</option>
+          <option value="08">Node 08 — Germplasm Conservation &amp; Cryopreservation (10)</option>
+          <option value="09">Node 09 — Bioanalytical Techniques (14)</option>
+          <option value="10">Node 10 — Plant Tissue Culture &amp; Applications (18)</option>
+        </select>
+
+        <div class="toggle-row">
+          <span>Shuffle question order</span>
+          <label class="switch">
+            <input type="checkbox" id="shuffleToggle" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <button id="startBtn" class="btn-primary">Start Practice</button>
+        <button id="resumeBtn" class="btn-ghost" style="display:none;">Resume Saved Session</button>
+      </div>
+
+      <p class="meta-note">130 undergraduate MCQs · 20 visual diagrams · Tap any diagram to zoom</p>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quizScreen" class="quiz-screen">
+      <div class="top-bar">
+        <div class="top-row">
+          <button id="homeBtn" class="home-pill">Topics</button>
+          <span id="progressText" class="progress-text">1 / 130</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <span id="topicTag" class="topic-tag">Node 01</span>
+        <img id="qImage" class="q-image" alt="Question diagram" style="display:none;" />
+        <p id="qText" class="q-text"></p>
+      </div>
+
+      <div id="optionsGrid" class="options-grid"></div>
+
+      <div id="catchupCard" class="catchup-card">
+        <span class="catchup-head">Quick Catch-Up</span>
+        <p id="catchupBody" class="catchup-body"></p>
+        <div class="nav-row">
+          <button id="prevBtn" class="btn-ghost">Back</button>
+          <button id="nextBtn" class="btn-primary">Next Question</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DONE SCREEN -->
+    <section id="doneScreen" class="done-screen">
+      <div class="title-card-wrap">
+        <img src="images/title-card.jpg" alt="MBB 2005" />
+      </div>
+      <div class="panel">
+        <h2 class="done-title">Session Complete</h2>
+        <p id="doneSummary" class="catchup-body">You finished all questions in this set.</p>
+        <button id="restartBtn" class="btn-primary">Practice Again</button>
+        <button id="backHomeBtn" class="btn-ghost">Choose Another Topic</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- DIAGRAM ZOOM LIGHTBOX -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-label="Zoomed diagram">
+    <img id="lightboxImg" src="" alt="Zoomed question diagram" />
+  </div>
+
+  <script>
+    const BANK = [{"id": 1, "node": "01", "topic": "Essential Nutrients & Plant Metabolism", "image": "images/n01-deficiency.jpg", "q": "A nutrient deficiency first appears in Zone A (older lower leaves) while Zone B remains green. Which nutrient pair best explains this pattern?", "options": ["Nitrogen and Magnesium, because both are phloem-mobile and remobilized to young shoots", "Calcium and Boron, because both are rapidly retranslocated from older tissues", "Iron and Sulfur, because both move freely in phloem sap during vegetative growth", "Calcium and Iron, because older leaves lose structural minerals before apical meristems"], "ans": 0, "catchup": "Mobile nutrients (N, P, K, Mg) are remobilized from older leaves (Zone A) to support new growth. Immobile nutrients like Ca, B, and Fe show symptoms in young apical leaves (Zone B) first."}, {"id": 2, "node": "01", "topic": "Essential Nutrients & Plant Metabolism", "image": "images/n01-uptake.jpg", "q": "In the uptake diagram, which set of essential elements enters primarily via Pathway X and soil water in Pathway Y rather than as dissolved soil mineral ions?", "options": ["Carbon, Hydrogen, and Oxygen (non-mineral elements)", "Nitrogen, Phosphorus, and Potassium (primary macronutrients)", "Calcium, Magnesium, and Sulfur (secondary macronutrients)", "Carbon, Nitrogen, and Sulfur (atmospheric-derived macronutrients)"], "ans": 0, "catchup": "C, H, and O are the 3 non-mineral essential elements obtained from atmospheric CO2 (Pathway X) and soil water (Pathway Y). N, P, K, Ca, Mg, and S are absorbed as dissolved mineral ions."}, {"id": 3, "node": "01", "topic": "Essential Nutrients & Plant Metabolism", "q": "According to Arnon and Stout's essentiality criteria, a mineral element is classified as essential ONLY if it satisfies which combination?", "options": ["Required to complete the life cycle, irreplaceable by another element, and directly involved in plant metabolism", "Required for maximum yield, replaceable only at high doses, and accumulated above 1% dry weight", "Present in all soil types, absorbed actively via roots, and involved in secondary defence compounds", "Required for vegetative growth, exchangeable with chemically similar ions, and mobile in the phloem"], "ans": 0, "catchup": "Essentiality requires all three strict criteria: life-cycle completion, absolute irreplaceability, and a direct metabolic or structural role—not merely yield stimulation or abundance."}, {"id": 4, "node": "01", "topic": "Essential Nutrients & Plant Metabolism", "q": "Which pairing correctly distinguishes primary metabolism from secondary metabolism in higher plants?", "options": ["Primary metabolism directly sustains growth and survival (glycolysis, amino acids); secondary metabolism mediates defence, pollination, and adaptation", "Primary metabolism occurs only in chloroplasts; secondary metabolism occurs exclusively in root vacuoles", "Primary metabolism produces alkaloids and terpenes for growth; secondary metabolism produces ATP and nucleic acids under stress", "Primary metabolism is restricted to non-mineral elements; secondary metabolism requires exclusively micronutrients"], "ans": 0, "catchup": "Primary pathways (photosynthesis, respiration, nucleic/amino acid synthesis) are indispensable for survival. Secondary pathways (terpenes, phenolics, alkaloids) handle ecological interactions and stress."}, {"id": 5, "node": "01", "topic": "Essential Nutrients & Plant Metabolism", "q": "Which group consists EXCLUSIVELY of secondary macronutrients among the 17 essential plant elements?", "options": ["Calcium (Ca), Magnesium (Mg), and Sulfur (S)", "Nitrogen (N), Phosphorus (P), and Potassium (K)", "Calcium (Ca), Iron (Fe), and Magnesium (Mg)", "Sulfur (S), Boron (B), and Magnesium (Mg)"], "ans": 0, "catchup": "The 6 mineral macronutrients split into Primary (N, P, K) and Secondary (Ca, Mg, S). Iron (Fe) and Boron (B) are micronutrients."}, {"id": 6, "node": "01", "topic": "Essential Nutrients & Plant Metabolism", "q": "Which essential element acts as the central metallic atom of the chlorophyll molecule while also serving as an enzyme activator?", "options": ["Magnesium (Mg)", "Iron (Fe)", "Manganese (Mn)", "Nitrogen (N)"], "ans": 0, "catchup": "Magnesium sits at the center of the chlorophyll porphyrin ring. Iron is needed for chlorophyll biosynthesis and redox reactions, and N forms the pyrrole rings, but neither is the central atom."}, {"id": 7, "node": "01", "topic": "Essential Nutrients & Plant Metabolism", "q": "A crop fails to regulate guard-cell turgor properly during midday heat, leading to poor stomatal control and weak drought tolerance. Which primary macronutrient is most directly linked to osmotic regulation?", "options": ["Potassium (K)", "Phosphorus (P)", "Calcium (Ca)", "Nitrogen (N)"], "ans": 0, "catchup": "Potassium (K+) is the key osmotic regulator controlling water balance and stomatal opening/closing. Phosphorus drives ATP/nucleic acids, while Ca stabilizes cell walls and membranes."}, {"id": 8, "node": "01", "topic": "Essential Nutrients & Plant Metabolism", "q": "Which pair of micronutrients is specifically required for nitrogen metabolism via nitrate reductase/nitrogenase and urease activity, respectively?", "options": ["Molybdenum (Mo) and Nickel (Ni)", "Manganese (Mn) and Zinc (Zn)", "Boron (B) and Copper (Cu)", "Iron (Fe) and Chlorine (Cl)"], "ans": 0, "catchup": "Molybdenum is a cofactor for nitrate reductase and nitrogenase, while Nickel is the essential cofactor for urease in nitrogen utilization. Mn and Cl are tied to photosynthetic O2 evolution."}, {"id": 9, "node": "01", "topic": "Essential Nutrients & Plant Metabolism", "q": "Which micronutrient is most directly associated with flowering, pollen tube growth, and successful pollination?", "options": ["Boron (B)", "Zinc (Zn)", "Molybdenum (Mo)", "Chlorine (Cl)"], "ans": 0, "catchup": "Boron directly governs pollen tube elongation, flowering, and pollination. Zinc is primarily linked to auxin (hormone) synthesis and growth regulation."}, {"id": 10, "node": "01", "topic": "Essential Nutrients & Plant Metabolism", "q": "Which essential element pair forms the core structural backbone of nucleic acids (DNA and RNA) and cellular energy currency (ATP)?", "options": ["Nitrogen (N) and Phosphorus (P)", "Phosphorus (P) and Sulfur (S)", "Nitrogen (N) and Magnesium (Mg)", "Potassium (K) and Phosphorus (P)"], "ans": 0, "catchup": "Nitrogen forms the nitrogenous bases of DNA/RNA and ATP, while Phosphorus provides the phosphate backbone and high-energy phosphoanhydride bonds of ATP."}, {"id": 11, "node": "01", "topic": "Essential Nutrients & Plant Metabolism", "q": "Which micronutrient is specifically linked to auxin hormone synthesis and growth regulation, whereas another drives water-splitting O2 evolution in photosynthesis?", "options": ["Zinc (Zn) for auxin synthesis; Manganese (Mn) for photosynthetic water splitting", "Copper (Cu) for auxin synthesis; Iron (Fe) for photosynthetic water splitting", "Boron (B) for auxin synthesis; Nickel (Ni) for photosynthetic water splitting", "Molybdenum (Mo) for auxin synthesis; Magnesium (Mg) for photosynthetic water splitting"], "ans": 0, "catchup": "Zinc is required for auxin biosynthesis and growth regulation; Manganese (along with Cl) is directly required for photosynthetic water splitting and O2 evolution."}, {"id": 12, "node": "01", "topic": "Essential Nutrients & Plant Metabolism", "q": "Which combination correctly pairs a secondary macronutrient with its primary structural or biochemical role?", "options": ["Calcium strengthens cell walls and membranes; Sulfur builds sulfur-containing amino acids and defence compounds", "Calcium activates urease and stomatal opening; Sulfur forms the central atom of chlorophyll", "Sulfur strengthens cell wall pectins; Calcium builds disulfide bridges in defence proteins", "Magnesium maintains cell wall rigidity; Sulfur is the primary osmotic regulator of guard cells"], "ans": 0, "catchup": "Ca2+ cross-links cell wall pectins and stabilizes membranes, while Sulfur is essential for sulfur-containing amino acids (cysteine/methionine) and defence metabolites like glucosinolates."}, {"id": 13, "node": "02", "topic": "Light & Dark Reactions of Photosynthesis", "image": "images/n02-zscheme.jpg", "q": "In the thylakoid membrane schematic, which sequence correctly identifies Complexes I, II, III, and IV from left to right?", "options": ["Photosystem II (P680) -> Cytochrome b6f -> Photosystem I (P700) -> ATP Synthase", "Photosystem I (P700) -> Cytochrome b6f -> Photosystem II (P680) -> ATP Synthase", "Photosystem II (P700) -> Plastocyanin -> Photosystem I (P680) -> ATP Synthase", "Photosystem I (P680) -> Plastoquinone -> Photosystem II (P700) -> Ferredoxin"], "ans": 0, "catchup": "Non-cyclic flow starts at PSII (P680, water photolysis), passes via Pq to Cytochrome b6f (H+ pump), then Pc to PSI (P700), while ATP synthase uses the resulting lumen H+ gradient."}, {"id": 14, "node": "02", "topic": "Light & Dark Reactions of Photosynthesis", "image": "images/n02-calvin.jpg", "q": "In the stromal Calvin cycle schematic, what are Phase 2 and the exiting Product X?", "options": ["Reduction phase; Product X is G3P (glyceraldehyde-3-phosphate)", "Carbon fixation phase; Product X is 3-PGA (3-phosphoglycerate)", "Regeneration phase; Product X is RuBP (ribulose-1,5-bisphosphate)", "Reduction phase; Product X is directly free glucose"], "ans": 0, "catchup": "Phase 2 (Reduction) uses ATP and NADPH to reduce 3-PGA into high-energy G3P (triose phosphate). Part of G3P exits to form glucose, while the rest regenerates RuBP in Phase 3."}, {"id": 15, "node": "02", "topic": "Light & Dark Reactions of Photosynthesis", "q": "Which pairing accurately matches chloroplast compartments with their photosynthetic inputs and outputs?", "options": ["Thylakoid membrane uses light, H2O, ADP, NADP+ to yield O2, ATP, NADPH; Stroma uses CO2, ATP, NADPH to yield G3P", "Stroma uses light, H2O, ADP, NADP+ to yield O2, ATP, NADPH; Thylakoid membrane fixes CO2 into G3P", "Thylakoid lumen fixes CO2 using RuBisCO; Stroma performs photolysis of water to release O2", "Thylakoid membrane consumes CO2 and H2O directly to form glucose; Stroma recycles O2 into NADPH"], "ans": 0, "catchup": "Light-dependent reactions occur on the thylakoid membrane (producing O2, ATP, NADPH), and the light-independent Calvin cycle (Blackman's reaction) runs in the surrounding stroma."}, {"id": 16, "node": "02", "topic": "Light & Dark Reactions of Photosynthesis", "q": "Why is Photosystem I (P700) numbered 'I' even though electrons enter Photosystem II (P680) first in non-cyclic electron flow?", "options": ["Photosystem I was discovered first historically, even though PSII initiates electron extraction from water", "Photosystem I absorbs shorter, higher-energy wavelengths (700 nm) than PSII (680 nm)", "Photosystem I operates only in the stroma prior to thylakoid photolysis", "Photosystem I splits water first before transferring electrons backward to PSII"], "ans": 0, "catchup": "PSI (P700) was discovered first, so it received the Roman numeral I. Functionally, non-cyclic photophosphorylation begins at PSII (P680, shorter/higher-energy wavelength)."}, {"id": 17, "node": "02", "topic": "Light & Dark Reactions of Photosynthesis", "q": "Which mobile electron carriers connect PSII to Cytochrome b6f, Cytochrome b6f to PSI, and PSI to NADP+ reduction, in exact order?", "options": ["Plastoquinone (Pq) -> Plastocyanin (Pc) -> Ferredoxin (Fd)", "Plastocyanin (Pc) -> Plastoquinone (Pq) -> Ferredoxin (Fd)", "Ferredoxin (Fd) -> Plastoquinone (Pq) -> Plastocyanin (Pc)", "Plastoquinone (Pq) -> Ferredoxin (Fd) -> Plastocyanin (Pc)"], "ans": 0, "catchup": "Lipid-soluble Pq carries electrons from PSII to Cytochrome b6f; copper-containing Pc carries them to PSI; iron-containing Fd transfers re-excited electrons from PSI to reduce NADP+."}, {"id": 18, "node": "02", "topic": "Light & Dark Reactions of Photosynthesis", "q": "What is the direct role of the antenna complex (300–400 chlorophyll a/b and carotenoid molecules) within each photosystem?", "options": ["Absorb photon energy across wavelengths and funnel excitation energy to the P680 or P700 reaction center", "Split water molecules directly in the stroma to release O2 and protons", "Pump protons from the thylakoid lumen back into the stroma to synthesize ATP", "Catalyze the reduction of 3-PGA to G3P during the dark reaction"], "ans": 0, "catchup": "The antenna (light-harvesting) complex expands photon capture using chlorophyll a, chlorophyll b, and carotenoids, transferring excitation energy to the single reaction center (P680 or P700)."}, {"id": 19, "node": "02", "topic": "Light & Dark Reactions of Photosynthesis", "q": "Which two processes directly build up the high H+ concentration inside the thylakoid lumen that powers chemiosmosis?", "options": ["Photolysis of water at PSII and proton translocation from stroma to lumen by Cytochrome b6f", "Photolysis of water at PSI and proton pumping by ATP synthase into the lumen", "NADPH oxidation in the stroma and proton uptake by Plastocyanin", "CO2 fixation by RuBisCO and proton release by Ferredoxin"], "ans": 0, "catchup": "Lumen acidity (proton motive force) comes from H+ released during water splitting at PSII plus H+ actively translocated from the stroma into the lumen by Cytochrome b6f."}, {"id": 20, "node": "02", "topic": "Light & Dark Reactions of Photosynthesis", "q": "Why is the primary light-reaction pathway called 'non-cyclic photophosphorylation'?", "options": ["Electrons travel unidirectionally from H2O through PSII and PSI to NADPH without returning to PSII", "ATP is synthesized only in the dark without involving a proton gradient", "Electrons loop continuously from PSI back to Cytochrome b6f without splitting water", "Oxygen released from CO2 is recycled directly back into the Calvin cycle"], "ans": 0, "catchup": "In non-cyclic photophosphorylation, electrons follow a one-way Z-scheme path (H2O -> PSII -> PSI -> NADPH) and never return to PSII, generating O2, ATP, and NADPH."}, {"id": 21, "node": "02", "topic": "Light & Dark Reactions of Photosynthesis", "q": "During Phase 1 (Carbon Fixation) of the Calvin cycle, what happens immediately after RuBisCO attaches CO2 to 5-carbon RuBP?", "options": ["An unstable 6-carbon intermediate forms and immediately splits into two molecules of 3-PGA", "A stable 6-carbon glucose molecule forms and exits directly into the cytoplasm", "Two molecules of G3P form directly without requiring ATP or NADPH", "A 4-carbon oxaloacetate molecule forms and is stored in the vacuole"], "ans": 0, "catchup": "RuBisCO joins CO2 (1C) + RuBP (5C) into a transient 6C intermediate that immediately cleaves into two 3-carbon 3-PGA molecules—hence the name C3 cycle."}, {"id": 22, "node": "02", "topic": "Light & Dark Reactions of Photosynthesis", "q": "Which energy cofactors from the light reactions are consumed specifically in Phase 3 (Regeneration of RuBP) of the Calvin cycle?", "options": ["ATP only", "Both ATP and NADPH", "NADPH only", "Neither ATP nor NADPH"], "ans": 0, "catchup": "Phase 2 (Reduction) consumes both ATP and NADPH, whereas Phase 3 (Regeneration of RuBP from remaining G3P) requires additional ATP only."}, {"id": 23, "node": "02", "topic": "Light & Dark Reactions of Photosynthesis", "q": "How does ATP synthase generate ATP across the thylakoid membrane during photophosphorylation?", "options": ["Channels H+ down the electrochemical gradient from thylakoid lumen back to stroma to phosphorylate ADP + Pi", "Pumps H+ from stroma into the lumen using energy from NADPH oxidation", "Transfers electrons directly from Plastocyanin to ADP inside the lumen", "Splits water molecules at its active site to couple O2 release with ATP synthesis"], "ans": 0, "catchup": "Chemiosmosis drives H+ from the acidic lumen down its gradient through transmembrane ATP synthase into the stroma, powering ADP + Pi -> ATP."}, {"id": 24, "node": "02", "topic": "Light & Dark Reactions of Photosynthesis", "q": "Why do the light-independent (dark / Blackman's) reactions stop rapidly if a plant is kept in prolonged darkness?", "options": ["They depend continuously on fresh ATP and NADPH supplied by the light-dependent thylakoid reactions", "RuBisCO is irreversibly denatured whenever photon flux drops to zero", "Stomata permanently seal in darkness in all C3, C4, and CAM plants", "Water photolysis in the stroma reverses and consumes stored G3P"], "ans": 0, "catchup": "The Calvin cycle does not absorb photons directly, but it cannot sustain Reduction or RuBP Regeneration once the thylakoid supply of ATP and NADPH is exhausted."}, {"id": 25, "node": "03", "topic": "Photorespiration & C3, C4, CAM Pathways", "image": "images/n03-c4-kranz.jpg", "q": "In this C4 leaf cross-section, what are Cell A and Cell B, and which enzyme performs the initial CO2 fixation in Cell A?", "options": ["Cell A is mesophyll (initial fixation by PEP carboxylase); Cell B is bundle-sheath (Calvin cycle via RuBisCO)", "Cell A is bundle-sheath (initial fixation by RuBisCO); Cell B is mesophyll (PEP carboxylase)", "Cell A is mesophyll (initial fixation by RuBisCO); Cell B is epidermal guard cell (Calvin cycle)", "Cell A is spongy mesophyll (vacuolar storage); Cell B is palisade mesophyll (PEP carboxylase)"], "ans": 0, "catchup": "C4 plants use spatial separation (Kranz anatomy): PEP carboxylase fixes CO2 in mesophyll cells (Cell A) into 4-C acids, which move to thick-walled bundle-sheath cells (Cell B) to feed RuBisCO."}, {"id": 26, "node": "03", "topic": "Photorespiration & C3, C4, CAM Pathways", "image": "images/n03-cam-cycle.jpg", "q": "In this CAM temporal-separation schematic, what occurs during Stage 1 (night) and Stage 2 (day)?", "options": ["Stage 1: stomata open, PEP carboxylase fixes CO2 into malate stored in vacuoles; Stage 2: stomata close, malate releases CO2 for the Calvin cycle", "Stage 1: stomata close, RuBisCO fixes CO2 into 3-PGA; Stage 2: stomata open to release O2 and import PEP", "Stage 1: light reactions generate ATP in vacuoles; Stage 2: PEP carboxylase fixes atmospheric CO2 directly", "Stage 1: malate exits vacuoles into bundle-sheath cells; Stage 2: stomata open at noon to maximize CO2 uptake"], "ans": 0, "catchup": "CAM separates fixation in time within the same mesophyll cells: night = stomata open, PEP carboxylase stores malate in vacuoles; day = stomata closed, malate decarboxylates to feed the Calvin cycle."}, {"id": 27, "node": "03", "topic": "Photorespiration & C3, C4, CAM Pathways", "q": "What is the exact biochemical trigger that initiates photorespiration in C3 leaves?", "options": ["RuBisCO binds O2 instead of CO2 onto RuBP under a high internal O2/CO2 ratio", "PEP carboxylase binds O2 instead of CO2 whenever leaf temperature exceeds 25°C", "Photosystem II stops splitting water and begins oxidizing G3P directly", "Stomatal opening floods the stroma with excess atmospheric CO2"], "ans": 0, "catchup": "RuBisCO is a dual carboxylase/oxygenase. When internal O2 rises relative to CO2, its oxygenase activity fixes O2 onto RuBP, wasting energy and reducing net carbon gain."}, {"id": 28, "node": "03", "topic": "Photorespiration & C3, C4, CAM Pathways", "q": "Why does stomatal closure during hot, dry weather sharply accelerate photorespiration in C3 crops like rice and wheat?", "options": ["It blocks fresh atmospheric CO2 entry while ongoing light reactions trap O2 inside the leaf, raising the O2/CO2 ratio", "It halts light-dependent O2 production while flooding mesophyll cells with excess CO2", "It activates PEP carboxylase oxygenase activity inside bundle-sheath cells", "It prevents vacuolar malate from entering the chloroplast stroma"], "ans": 0, "catchup": "Closed stomata conserve water but starve the leaf of incoming CO2. Meanwhile, light reactions keep generating O2 and the Calvin cycle drains remaining CO2, spiking internal O2/CO2."}, {"id": 29, "node": "03", "topic": "Photorespiration & C3, C4, CAM Pathways", "q": "Why does PEP carboxylase suppress photorespiration so effectively in both C4 and CAM plants?", "options": ["It has high affinity for CO2 (HCO3-) and does not bind O2, allowing it to concentrate CO2 around RuBisCO", "It replaces RuBisCO entirely so the Calvin cycle no longer operates in C4 or CAM plants", "It operates only in the thylakoid lumen where O2 is immediately exported", "It converts O2 directly into 3-PGA before RuBisCO can bind it"], "ans": 0, "catchup": "PEP carboxylase never fixes O2. It acts as a high-affinity CO2 pump (spatial in C4, temporal in CAM) that saturates RuBisCO with CO2—it does not replace the Calvin cycle."}, {"id": 30, "node": "03", "topic": "Photorespiration & C3, C4, CAM Pathways", "q": "What is the first stable carbon product formed during initial CO2 fixation in C3, C4, and CAM plants, respectively?", "options": ["C3: 3-PGA (3-C); C4: Oxaloacetate (4-C); CAM: Oxaloacetate (4-C) converted to malate", "C3: G3P (3-C); C4: RuBP (5-C); CAM: Pyruvate (3-C)", "C3: Oxaloacetate (4-C); C4: 3-PGA (3-C); CAM: 3-PGA (3-C)", "C3: 3-PGA (3-C); C4: Malate (3-C); CAM: Citrate (6-C)"], "ans": 0, "catchup": "Plants are named by their first stable product: 3-C 3-PGA in C3 plants, and 4-C oxaloacetate (OAA) in both C4 and CAM plants (which is rapidly reduced to malate)."}, {"id": 31, "node": "03", "topic": "Photorespiration & C3, C4, CAM Pathways", "q": "Which crop set is correctly matched to C3, C4, and CAM photosynthetic pathways, respectively?", "options": ["C3: Rice & wheat; C4: Maize & sugarcane; CAM: Pineapple & cactus", "C3: Maize & wheat; C4: Rice & sugarcane; CAM: Pineapple & sorghum", "C3: Rice & sugarcane; C4: Wheat & maize; CAM: Cactus & soybean", "C3: Wheat & pineapple; C4: Maize & cactus; CAM: Rice & sugarcane"], "ans": 0, "catchup": "Classic exam examples: Rice and wheat are C3; maize and sugarcane are C4 (hot, high-light); cactus and pineapple are CAM (arid, water-conserving)."}, {"id": 32, "node": "03", "topic": "Photorespiration & C3, C4, CAM Pathways", "q": "How does the site of the Calvin cycle differ between C4 and CAM plants?", "options": ["C4 runs the Calvin cycle in bundle-sheath cells (spatial separation); CAM runs it in the same mesophyll cells during daytime (temporal separation)", "C4 runs the Calvin cycle in mesophyll cells; CAM runs it exclusively in bundle-sheath cells at night", "Both C4 and CAM run the Calvin cycle strictly in bundle-sheath cells", "Both C4 and CAM run the Calvin cycle exclusively at night to avoid photorespiration"], "ans": 0, "catchup": "Remember the shortcut: C3 = Direct, C4 = Different cells (mesophyll -> bundle-sheath), CAM = Different time (night malate storage -> day Calvin cycle in the same mesophyll cell)."}, {"id": 33, "node": "03", "topic": "Photorespiration & C3, C4, CAM Pathways", "q": "How does rising temperature alone tilt C3 photosynthesis toward photorespiration even before stomata close completely?", "options": ["Relative availability of dissolved CO2 in the leaf drops faster than O2, lowering the internal CO2/O2 ratio", "Higher temperature increases dissolved CO2 solubility faster than O2, inhibiting RuBisCO", "High temperature inactivates ATP synthase while leaving RuBisCO carboxylase unaffected", "Warm air forces stomata to stay permanently open, flushing out all stromal RuBP"], "ans": 0, "catchup": "At elevated temperatures, dissolved CO2 declines relative to O2 inside leaf tissue, pushing RuBisCO toward its oxygenase reaction even before full stomatal closure."}, {"id": 34, "node": "03", "topic": "Photorespiration & C3, C4, CAM Pathways", "q": "Why do CAM plants open their stomata mainly at night rather than during the day like C3 and C4 plants?", "options": ["Cooler, more humid nighttime air sharply lowers transpirational water loss while allowing CO2 uptake as vacuolar malate", "PEP carboxylase is inactivated by sunlight and functions only in complete darkness", "Nighttime atmospheric CO2 concentration is tenfold higher than daytime concentration", "The Calvin cycle in CAM plants does not require light-generated ATP or NADPH"], "ans": 0, "catchup": "Opening stomata at night dramatically reduces evaporation in arid habitats. During the day, stomata stay sealed while light reactions supply ATP and NADPH to fix the stored malate-derived CO2."}, {"id": 35, "node": "04", "topic": "Glycolysis, TCA Cycle & PPP", "image": "images/n04-glycolysis.jpg", "q": "In plants, which unique enzyme can substitute for ATP-dependent PFK at highlighted Step 3 of glycolysis?", "options": ["Pyrophosphate-dependent phosphofructokinase (PFP), which uses PPi instead of ATP", "Invertase, which phosphorylates fructose-6-phosphate using sucrose", "Pyruvate kinase, which directly bypasses fructose-1,6-bisphosphate", "Transketolase, which transfers a 2-carbon unit directly from plastids"], "ans": 0, "catchup": "Plants uniquely possess PFP (pyrophosphate-dependent phosphofructokinase) at Step 3 (F6P -> F-1,6-BP), conserving ATP by utilizing inorganic pyrophosphate (PPi)."}, {"id": 36, "node": "04", "topic": "Glycolysis, TCA Cycle & PPP", "image": "images/n04-tca-cycle.jpg", "q": "In this mitochondrial TCA cycle schematic, what reaction and energetic output occur at highlighted Step 5?", "options": ["Succinyl-CoA -> Succinate, generating 1 GTP (or ATP) via substrate-level phosphorylation", "Succinate -> Fumarate, generating 1 FADH2 via oxidation", "Alpha-ketoglutarate -> Succinyl-CoA, releasing 1 CO2 and 1 NADH", "Isocitrate -> Alpha-ketoglutarate, releasing 1 CO2 and 1 ATP"], "ans": 0, "catchup": "Step 5 (Succinyl-CoA -> Succinate) is the sole substrate-level phosphorylation step in the TCA cycle, producing 1 GTP (~ATP) per turn. Steps 3 and 4 release CO2 + NADH; Step 6 produces FADH2."}, {"id": 37, "node": "04", "topic": "Glycolysis, TCA Cycle & PPP", "q": "How does sucrose—the primary transported sugar in plants—enter Step 1 of cytoplasmic glycolysis?", "options": ["Invertase splits sucrose into glucose and fructose, which are then phosphorylated by hexokinase", "Aldolase cleaves sucrose directly into two G3P molecules in the cytoplasm", "Hexokinase phosphorylates intact sucrose directly into sucrose-1,6-bisphosphate", "Sucrose enters mitochondria intact and bypasses glycolysis completely"], "ans": 0, "catchup": "In plants, invertase first hydrolyzes transported sucrose into glucose and fructose so hexokinase can phosphorylate them at Step 1 of glycolysis."}, {"id": 38, "node": "04", "topic": "Glycolysis, TCA Cycle & PPP", "q": "What is the exact net energetic and carbon output of glycolysis per 1 molecule of glucose?", "options": ["2 Pyruvate + 2 net ATP + 2 NADH + 2 H2O", "2 Pyruvate + 4 net ATP + 2 NADH + 2 CO2", "1 Pyruvate + 2 net ATP + 4 NADH + 2 FADH2", "2 Acetyl-CoA + 2 net ATP + 2 NADPH + 2 H2O"], "ans": 0, "catchup": "Glycolysis invests 2 ATP (Steps 1 & 3) and generates 4 ATP (Steps 7 & 10) + 2 NADH (Step 6), yielding a net of 2 ATP, 2 NADH, 2 Pyruvate, and 2 H2O—with zero CO2 released."}, {"id": 39, "node": "04", "topic": "Glycolysis, TCA Cycle & PPP", "q": "Which two steps in glycolysis generate ATP directly via substrate-level phosphorylation?", "options": ["Step 7 (phosphoglycerate kinase) and Step 10 (pyruvate kinase)", "Step 1 (hexokinase) and Step 3 (PFK/PFP)", "Step 6 (G3P dehydrogenase) and Step 9 (enolase)", "Step 4 (aldolase) and Step 8 (phosphoglycerate mutase)"], "ans": 0, "catchup": "Steps 1 and 3 consume ATP; Step 6 produces NADH; Step 9 (enolase) dehydrates 2-PGA into high-energy PEP; Steps 7 and 10 transfer phosphate directly to ADP to make 4 gross ATP."}, {"id": 40, "node": "04", "topic": "Glycolysis, TCA Cycle & PPP", "q": "In flooded, hypoxic plant roots, why does pyruvate undergo ethanolic fermentation instead of stopping glycolysis?", "options": ["Fermentation regenerates NAD+ from NADH so Step 6 of glycolysis can keep running without O2", "Fermentation generates 36 additional ATP per glucose inside hypoxic mitochondria", "Ethanol directly enters the TCA cycle in place of Acetyl-CoA", "Fermentation produces O2 internally to keep electron transport active"], "ans": 0, "catchup": "Without O2, mitochondrial respiration stalls and NADH piles up. Ethanolic fermentation oxidizes NADH back to NAD+, keeping glycolysis (2 net ATP/glucose) alive under flooding."}, {"id": 41, "node": "04", "topic": "Glycolysis, TCA Cycle & PPP", "q": "What is the exact output of ONE turn of the mitochondrial citric acid (TCA) cycle per Acetyl-CoA entering?", "options": ["2 CO2 + 3 NADH + 1 FADH2 + 1 GTP (or ATP)", "4 CO2 + 6 NADH + 2 FADH2 + 2 GTP (or ATP)", "2 CO2 + 2 NADH + 2 FADH2 + 2 ATP", "1 CO2 + 3 NADPH + 1 FADH2 + 1 GTP"], "ans": 0, "catchup": "One turn (1 Acetyl-CoA) yields 2 CO2, 3 NADH, 1 FADH2, and 1 GTP/ATP. Because 1 glucose yields 2 Acetyl-CoA, the cycle turns twice per glucose (doubling those numbers)."}, {"id": 42, "node": "04", "topic": "Glycolysis, TCA Cycle & PPP", "q": "Which steps of the TCA cycle account for the two carbon-loss (decarboxylation) reactions reducing a 6-C skeleton to a 4-C skeleton?", "options": ["Step 3 (Isocitrate -> alpha-Ketoglutarate) and Step 4 (alpha-Ketoglutarate -> Succinyl-CoA)", "Step 1 (Citrate formation) and Step 2 (Citrate -> Isocitrate)", "Step 5 (Succinyl-CoA -> Succinate) and Step 6 (Succinate -> Fumarate)", "Step 7 (Fumarate -> Malate) and Step 8 (Malate -> Oxaloacetate)"], "ans": 0, "catchup": "Carbon count drops 6C -> 5C at Step 3 (-1 CO2, +1 NADH) and 5C -> 4C at Step 4 (-1 CO2, +1 NADH). Steps 5–8 all maintain 4-carbon intermediates to regenerate oxaloacetate."}, {"id": 43, "node": "04", "topic": "Glycolysis, TCA Cycle & PPP", "q": "Which step of the TCA cycle regenerates the 4-carbon entry acceptor oxaloacetate while producing the third NADH of the turn?", "options": ["Step 8: Oxidation of Malate to Oxaloacetate", "Step 6: Oxidation of Succinate to Fumarate", "Step 7: Hydration of Fumarate to Malate", "Step 5: Cleavage of Succinyl-CoA to Succinate"], "ans": 0, "catchup": "Step 8 oxidizes Malate back to Oxaloacetate (+1 NADH), closing the cycle so it can condense with the next 2-C Acetyl-CoA in Step 1."}, {"id": 44, "node": "04", "topic": "Glycolysis, TCA Cycle & PPP", "q": "What is a distinctive plant-specific compartmentation feature of the Pentose Phosphate Pathway (PPP)?", "options": ["PPP enzymes operate in BOTH the cytosol and plastids (chloroplasts and non-green root/seed plastids)", "Plant PPP is restricted strictly to the mitochondrial matrix alongside the TCA cycle", "Plant PPP occurs exclusively in leaf peroxisomes during photorespiration", "Plant PPP runs only in green chloroplasts and is absent from roots and seeds"], "ans": 0, "catchup": "Unlike animals (cytosol only), plants run the PPP in both the cytosol and plastids (including non-green plastids in roots and seeds) to supply local NADPH and biosynthetic sugar phosphates."}, {"id": 45, "node": "04", "topic": "Glycolysis, TCA Cycle & PPP", "q": "Which statement accurately compares the oxidative and non-oxidative phases of the Pentose Phosphate Pathway?", "options": ["The oxidative phase is irreversible and generates 2 NADPH + ribulose-5-P + CO2; the non-oxidative phase is reversible and shuffles carbons", "The oxidative phase is reversible and produces ATP; the non-oxidative phase is irreversible and produces 2 NADH", "Both phases are irreversible and occur exclusively inside mitochondria", "The oxidative phase produces erythrose-4-P directly; the non-oxidative phase generates NADPH via G6PD"], "ans": 0, "catchup": "Oxidative PPP (G6PD and 6PGD) is irreversible and yields 2 NADPH + CO2 + ribulose-5-P. Non-oxidative PPP (transketolase and transaldolase) is reversible and interconverts 3C–7C sugar phosphates."}, {"id": 46, "node": "04", "topic": "Glycolysis, TCA Cycle & PPP", "q": "Which 4-carbon intermediate from the non-oxidative PPP serves as a critical precursor for aromatic amino acids and phenylpropanoids (lignin, flavonoids)?", "options": ["Erythrose-4-phosphate (E4P)", "Ribose-5-phosphate (R5P)", "Oxaloacetate (OAA)", "3-Phosphoglycerate (3-PGA)"], "ans": 0, "catchup": "Erythrose-4-phosphate (4C) from the non-oxidative PPP feeds the shikimate/phenylpropanoid pathway (aromatic amino acids, lignin, flavonoids), while ribose-5-phosphate (5C) builds nucleic acids."}, {"id": 47, "node": "04", "topic": "Glycolysis, TCA Cycle & PPP", "q": "Which pair of enzymes catalyzes the reversible carbon-shuffling reactions in the non-oxidative phase of the PPP?", "options": ["Transketolase and Transaldolase", "G6PD (glucose-6-phosphate dehydrogenase) and 6PGD", "Aldolase and Triose phosphate isomerase", "Hexokinase and Enolase"], "ans": 0, "catchup": "Transketolase and transaldolase shuffle carbons reversibly in the non-oxidative phase. G6PD and 6PGD are the NADPH-producing enzymes of the irreversible oxidative phase."}, {"id": 48, "node": "04", "topic": "Glycolysis, TCA Cycle & PPP", "q": "Why does glycolysis Step 5 (triose phosphate isomerase converting DHAP to G3P) matter for the payoff phase?", "options": ["It ensures both 3-carbon halves of glucose enter Step 6 as identical G3P molecules, doubling all Phase 2 outputs", "It consumes 1 extra ATP to stabilize DHAP before mitochondrial transport", "It releases the first molecule of CO2 from glucose in the cytoplasm", "It generates 2 NADPH molecules for plastid fatty acid synthesis"], "ans": 0, "catchup": "Aldolase (Step 4) splits F-1,6-BP into 1 G3P + 1 DHAP. Only G3P continues to Step 6, so Step 5 converts DHAP into a second G3P—making every payoff step run twice per glucose."}, {"id": 49, "node": "05", "topic": "Role of Plant Hormones", "image": "images/n05-antagonism.jpg", "q": "In the top hormonal balance (dormant seed vs. germinating seed), which pair correctly identifies Hormone X and Hormone Y?", "options": ["Hormone X = Abscisic acid (ABA); Hormone Y = Gibberellins (GAs)", "Hormone X = Cytokinins; Hormone Y = Ethylene", "Hormone X = Gibberellins (GAs); Hormone Y = Abscisic acid (ABA)", "Hormone X = Auxins (IAA); Hormone Y = Salicylic acid (SA)"], "ans": 0, "catchup": "ABA enforces seed and bud dormancy ('stress/inhibiting hormone'), while Gibberellins (GAs) break dormancy and promote seed germination—a classic hormonal antagonism."}, {"id": 50, "node": "05", "topic": "Role of Plant Hormones", "image": "images/n05-targets.jpg", "q": "In the plant target-site diagram, which hormone mapping accurately matches sites A (shoot tip dominance), B (internode bolting), C (fruit ripening), and D (drought stomatal closure)?", "options": ["A: Auxins; B: Gibberellins; C: Ethylene; D: Abscisic acid (ABA)", "A: Cytokinins; B: Auxins; C: Abscisic acid; D: Ethylene", "A: Auxins; B: Cytokinins; C: Gibberellins; D: Jasmonates", "A: Gibberellins; B: Ethylene; C: Auxins; D: Cytokinins"], "ans": 0, "catchup": "Auxins drive apical dominance (A); GAs drive stem elongation/bolting (B); gaseous Ethylene drives fruit ripening (C); ABA closes stomata under drought (D)."}, {"id": 51, "node": "05", "topic": "Role of Plant Hormones", "q": "Which characteristic is a defining hallmark of all plant hormones (phytohormones)?", "options": ["They are naturally occurring organic chemical messengers active at minute (trace) concentrations, where excess or deficiency disrupts growth", "They are inorganic macronutrients required in high percentage of dry weight", "Each hormone acts in strict isolation with zero synergism or antagonism toward other hormones", "They function exclusively as structural polymers in plant cell walls"], "ans": 0, "catchup": "Phytohormones act at trace concentrations and coordinate development through complex crosstalk (synergism and antagonism); both deficiency and excess disturb normal growth."}, {"id": 52, "node": "05", "topic": "Role of Plant Hormones", "q": "Which hormone class is uniquely a gaseous hydrocarbon (C2H4) responsible for fruit ripening, organ senescence, and leaf abscission?", "options": ["Ethylene", "Abscisic acid (ABA)", "Gibberellic acid", "Indole-3-acetic acid (IAA)"], "ans": 0, "catchup": "Ethylene (C2H4) is the only gaseous classical plant hormone. It accelerates fruit ripening (e.g., bananas, tomatoes), senescence, abscission, and root hair development."}, {"id": 53, "node": "05", "topic": "Role of Plant Hormones", "q": "A nursery wants to keep cut leafy greens and ornamental flowers fresh longer by delaying leaf senescence. Which hormone class directly achieves this?", "options": ["Cytokinins", "Ethylene", "Abscisic acid (ABA)", "Synthetic 2,4-D"], "ans": 0, "catchup": "Cytokinins stimulate cell division (cytokinesis), lateral branching, nutrient mobilization, and directly delay leaf and flower senescence—extending post-harvest shelf life."}, {"id": 54, "node": "05", "topic": "Role of Plant Hormones", "q": "Why is the synthetic auxin 2,4-D widely used as a selective herbicide in cereal crop fields?", "options": ["It selectively disrupts growth in broadleaf weeds at herbicidal concentrations without harming cereal crops", "It rapidly closes cereal stomata while forcing broadleaf weeds to transpire to death", "It selectively inhibits chlorophyll synthesis only in C4 grasses", "It induces permanent seed dormancy in monocot crops while stimulating dicots"], "ans": 0, "catchup": "2,4-D is a synthetic auxin analog that selectively kills broadleaf (dicot) weeds without damaging cereal (monocot) crops; in tissue culture it is also used for callus induction."}, {"id": 55, "node": "05", "topic": "Role of Plant Hormones", "q": "Which physiological phenomenon is caused by auxin synthesized in the growing shoot apex suppressing the outgrowth of lateral buds?", "options": ["Apical dominance", "Bolting", "Abscission", "Vernalization"], "ans": 0, "catchup": "Apical dominance is auxin-driven suppression of lateral bud growth by the shoot apex. Removing the shoot tip lowers apical auxin, allowing cytokinins to promote lateral branching."}, {"id": 56, "node": "05", "topic": "Role of Plant Hormones", "q": "Which agricultural application relies directly on synthetic auxins formulated into commercial rooting powders?", "options": ["Inducing adventitious root formation in stem cuttings during vegetative propagation", "Synchronizing post-harvest ripening in green harvested bananas and tomatoes", "Inducing rapid internode bolting in dwarf cereal varieties", "Enforcing winter bud dormancy in temperate fruit orchards"], "ans": 0, "catchup": "Synthetic auxins in rooting powders stimulate adventitious root initiation on cuttings. Ethylene handles synchronized ripening; GAs handle internode elongation and fruit sizing."}, {"id": 57, "node": "05", "topic": "Role of Plant Hormones", "q": "Beyond the five classical growth hormones, which pair of defence hormones coordinates plant responses against herbivores, wounding, and pathogens?", "options": ["Jasmonates (JA) and Salicylic acid (SA)", "Indole-3-acetic acid (IAA) and 2,4-D", "Cytokinins and Gibberellins (GAs)", "Abscisic acid (ABA) and Plastoquinone"], "ans": 0, "catchup": "Jasmonates (JA) and Salicylic acid (SA) are key defence phytohormones orchestrating herbivore/wounding responses and systemic pathogen immunity (expanded in Unit 2)."}, {"id": 58, "node": "05", "topic": "Role of Plant Hormones", "q": "Which hormone pair acts in direct opposition during leaf aging (senescence), with one accelerating aging/abscission and the other delaying it?", "options": ["Ethylene accelerates senescence; Cytokinins delay senescence", "Cytokinins accelerate senescence; Auxins delay senescence", "Gibberellins accelerate senescence; Abscisic acid delays senescence", "Abscisic acid delays senescence; Jasmonates prevent abscission"], "ans": 0, "catchup": "Ethylene promotes programmed leaf/flower senescence and abscission, whereas cytokinins maintain chloroplast integrity and nutrient mobilization to delay senescence."}, {"id": 59, "node": "06", "topic": "Major Classes of Secondary Metabolites", "image": "images/n06-terpenes.jpg", "q": "In this terpene assembly schematic built from 5-carbon isoprene (C5H8) units, what are Classes A, B, C, and D?", "options": ["A: Monoterpenes (C10); B: Diterpenes (C20); C: Tetraterpenes/Carotenoids (C40); D: Terpenoids (oxygen-modified)", "A: Sesquiterpenes (C10); B: Triterpenes (C20); C: Polyterpenes (C40); D: Alkaloids (oxygen-modified)", "A: Monoterpenoids (C10); B: Phenolics (C20); C: Lignins (C40); D: Pure hydrocarbon terpenes", "A: Diterpenes (C10); B: Monoterpenes (C20); C: Carotenoids (C40); D: Glucosinolates"], "ans": 0, "catchup": "2 isoprene units = Monoterpenes (C10: limonene, menthol); 4 units = Diterpenes (C20: ginkgolide); 8 units = Tetraterpenes/carotenoids (C40: lycopene). Adding oxygen groups yields polar terpenoids."}, {"id": 60, "node": "06", "topic": "Major Classes of Secondary Metabolites", "image": "images/n06-mustard-bomb.jpg", "q": "In Brassicaceae (crucifers), this two-compartment 'mustard oil bomb' mixes Substrate X and Enzyme Y upon tissue rupture. Identify X, Y, and Z.", "options": ["X: Glucosinolates; Y: Myrosinase; Z: Pungent isothiocyanates (e.g., sulforaphane), nitriles, and thiocyanates", "X: Cyanogenic glycosides; Y: Beta-glucosidase; Z: Hydrogen cyanide (HCN) only", "X: Alkaloids; Y: Phenylalanine ammonia-lyase; Z: Anthocyanins and tannins", "X: Phenolic acids; Y: Invertase; Z: Volatile monoterpenes and limonene"], "ans": 0, "catchup": "In crucifers (broccoli, cabbage, mustard), tissue damage breaks compartmentation so vacuolar glucosinolates meet myrosinase, releasing pungent isothiocyanates (like sulforaphane) that deter generalists."}, {"id": 61, "node": "06", "topic": "Major Classes of Secondary Metabolites", "q": "What is the exact chemical distinction between a terpene and a terpenoid?", "options": ["Terpenes are pure hydrocarbons (C and H only, e.g., limonene); terpenoids are modified terpenes containing oxygen functional groups (e.g., menthol)", "Terpenes contain nitrogen heterocycles; terpenoids are pure sulfur-containing hydrocarbons", "Terpenes are water-soluble polymers derived from glucose; terpenoids are strictly non-volatile cell-wall pigments", "Terpenes always have 40 carbons; terpenoids always have 5 carbons"], "ans": 0, "catchup": "Terpenes (like limonene in lemon peel) contain only C and H and are non-polar/volatile. Terpenoids (like menthol in mint) carry oxygen groups (alcohols, ketones, aldehydes, esters) and are more polar."}, {"id": 62, "node": "06", "topic": "Major Classes of Secondary Metabolites", "q": "Which pairing correctly matches a terpene subclass with its canonical plant example?", "options": ["Monoterpene: Limonene (lemon peel); Diterpene: Ginkgolide (Ginkgo biloba); Tetraterpene: Lycopene (tomato)", "Monoterpene: Lycopene (tomato); Diterpene: Menthol (mint); Tetraterpene: Ginkgolide (Ginkgo)", "Monoterpene: Ginkgolide; Diterpene: Limonene; Tetraterpene: Nicotine", "Monoterpene: Curcumin; Diterpene: Anthocyanin; Tetraterpene: Tannin"], "ans": 0, "catchup": "Limonene/menthol are C10 monoterpenes/terpenoids; ginkgolide is a C20 diterpene; lycopene is a C40 tetraterpene (carotenoid) giving ripe tomatoes their red color for seed dispersers."}, {"id": 63, "node": "06", "topic": "Major Classes of Secondary Metabolites", "q": "How do herbivore-induced volatile terpenes mediate ecological communication with other organisms?", "options": ["Damaged leaves emit volatile terpenes that attract parasitoid wasps and predators of the feeding herbivores", "Volatile terpenes enter soil roots to directly fix atmospheric nitrogen for neighboring legumes", "Volatile terpenes seal leaf stomata permanently to starve insects of oxygen", "Volatile terpenes polymerize into lignin to thicken woody stems within seconds"], "ans": 0, "catchup": "Herbivore-induced volatile terpenes act as indirect defence signals—recruiting natural enemies (parasitoid wasps and predatory insects) to locate and eliminate the attacking herbivores."}, {"id": 64, "node": "06", "topic": "Major Classes of Secondary Metabolites", "q": "Phenolic compounds are structurally defined by which chemical feature and primary biosynthetic route?", "options": ["One or more aromatic rings bearing hydroxyl (-OH) groups, derived primarily via the shikimate / phenylpropanoid pathway", "Repeating 5-carbon isoprene chains derived exclusively from mitochondrial Acetyl-CoA", "Basic nitrogen-containing heterocycles derived solely from lysine and ornithine", "Sulfur-linked glucose chains stored strictly in Brassicaceae root hairs"], "ans": 0, "catchup": "Phenolics possess at least one phenol ring (aromatic ring + -OH group) and originate mainly from the shikimate/phenylpropanoid pathway (fed by E4P from the PPP)."}, {"id": 65, "node": "06", "topic": "Major Classes of Secondary Metabolites", "q": "Which matching accurately pairs the four phenolic subclasses with their classic example and primary plant function?", "options": ["Phenolic acids (gallic acid: antioxidant); Flavonoids (anthocyanins: pigments & UV shield); Tannins (tea: astringent deterrent); Lignin (woody stems: mechanical support)", "Phenolic acids (lignin: support); Flavonoids (tannins: UV shield); Tannins (gallic acid: pigment); Lignin (anthocyanins: antioxidant)", "Phenolic acids (anthocyanins: deterrent); Flavonoids (gallic acid: support); Tannins (lignin: pollinator lure); Lignin (catechins: UV shield)", "Phenolic acids (curcumin: support); Flavonoids (nicotine: pigment); Tannins (lycopene: deterrent); Lignin (menthol: antioxidant)"], "ans": 0, "catchup": "Know all four phenolic classes: phenolic acids (gallic acid in amla -> antioxidant), flavonoids (anthocyanins -> color + UV shield), tannins (tea -> astringency/herbivore deterrence), lignin (mechanical strength)."}, {"id": 66, "node": "06", "topic": "Major Classes of Secondary Metabolites", "q": "What is allelopathy as mediated by plant phenolic compounds and certain alkaloids?", "options": ["Release of secondary metabolites into the environment that inhibit germination or growth of competing neighboring plants", "Internal transport of alkaloids from roots to leaves to paralyze chewing insects", "Enzymatic hydrolysis of stored glycosides to release hydrogen cyanide upon leaf wounding", "Shielding of chloroplast DNA from UV-B radiation by epidermal flavonoids"], "ans": 0, "catchup": "Allelopathy is chemical warfare between plants: releasing phenolics or alkaloids into soil/air to suppress germination or growth of neighboring competitor species."}, {"id": 67, "node": "06", "topic": "Major Classes of Secondary Metabolites", "q": "Which statement accurately describes plant alkaloids and the classic tobacco nicotine example?", "options": ["Basic, bitter N-containing heterocycles derived from amino acids (tyrosine, tryptophan, lysine); nicotine is made in tobacco roots, transported to leaves, and disrupts insect nervous systems", "Acidic, sweet-tasting hydrocarbons made from isoprene; nicotine is synthesized in leaf trichomes and transported to roots", "Sulfur-rich glycosides exclusive to Brassicaceae; nicotine releases HCN upon tissue chewing", "Neutral cell-wall polymers found in all plants; nicotine blocks fungal spore germination via lignin cross-linking"], "ans": 0, "catchup": "Alkaloids occur in ~20–25% of higher plants, are basic/bitter N-heterocycles built from amino acids (tyrosine, tryptophan, lysine), and include nicotine (root-synthesized -> leaf-transported), quinine, and morphine."}, {"id": 68, "node": "06", "topic": "Major Classes of Secondary Metabolites", "q": "Why do intact cassava roots or sorghum leaves NOT poison their own cells despite containing high levels of cyanogenic glycosides?", "options": ["Cyanogenic glycosides are compartmentalized separately from hydrolytic beta-glucosidase until tissue crushing mixes them to release toxic HCN", "Beta-glucosidase is synthesized only after 48 hours of insect feeding via transcriptional activation", "Cyanogenic glycosides are non-toxic until oxidized by atmospheric O2 at temperatures above 80°C", "Plants lack mitochondrial cytochrome oxidase and are immune to free hydrogen cyanide"], "ans": 0, "catchup": "Cellular compartmentation keeps cyanogenic glycosides physically apart from beta-glucosidase. Crushing tissue mixes them -> cyanohydrins -> toxic HCN, which is why cassava requires proper food processing."}, {"id": 69, "node": "06", "topic": "Major Classes of Secondary Metabolites", "q": "Which crop-to-cyanogenic-glycoside matching is completely accurate?", "options": ["Cassava: linamarin & lotaustralin; Sorghum: dhurrin; Bitter almond/Prunus: amygdalin; Bamboo shoots: taxiphyllin", "Cassava: dhurrin; Sorghum: linamarin; Bitter almond: taxiphyllin; Bamboo shoots: amygdalin", "Cassava: amygdalin; Sorghum: taxiphyllin; Bitter almond: dhurrin; Bamboo shoots: linamarin", "Cassava: sulforaphane; Sorghum: nicotine; Bitter almond: ginkgolide; Bamboo shoots: curcumin"], "ans": 0, "catchup": "High-yield cyanogenic glycoside pairs: Cassava (linamarin/lotaustralin), Sorghum (dhurrin), Bitter almond/Prunus kernels (amygdalin), and Bamboo shoots (taxiphyllin)."}, {"id": 70, "node": "06", "topic": "Major Classes of Secondary Metabolites", "q": "Why do glucosinolates have a dual ecological effect in Brassicaceae crops?", "options": ["Their isothiocyanate breakdown products deter generalist herbivores and pathogens, but attract specialized crucifer-adapted insects", "They kill beneficial pollinators while actively nourishing generalist chewing caterpillars", "They act as primary photosynthetic pigments in young leaves and toxic alkaloids in roots", "They suppress fungal diseases only in cereals while causing toxicity in legumes"], "ans": 0, "catchup": "Glucosinolate hydrolysis products (isothiocyanates, nitriles, thiocyanates) strongly repel generalist herbivores and microbes, yet specialist crucifer pests use those same cues to find their host plants."}, {"id": 71, "node": "06", "topic": "Major Classes of Secondary Metabolites", "q": "Which trio consists exclusively of high-value plant-derived pharmaceuticals produced via secondary metabolism?", "options": ["Artemisinin (antimalarial), Quinine (antimalarial), and Morphine (analgesic)", "RuBisCO (antimalarial), Cellulose (analgesic), and Starch (antibiotic)", "Linamarin (analgesic), Dhurrin (antimalarial), and Pectin (antiviral)", "Plastoquinone (analgesic), Ferredoxin (antimalarial), and G3P (antifungal)"], "ans": 0, "catchup": "Pharmaceutical production is a major biotech pillar of plant secondary metabolism—classic examples include artemisinin (terpenoid antimalarial), quinine (alkaloid antimalarial), and morphine (alkaloid analgesic)."}, {"id": 72, "node": "06", "topic": "Major Classes of Secondary Metabolites", "q": "Which dietary phytochemical pairing is accurately matched to its plant source?", "options": ["Curcumin (turmeric), Catechins (tea), Anthocyanins (berries), Isoflavonoids like genistein/daidzein (legumes)", "Curcumin (tea), Catechins (turmeric), Anthocyanins (legumes), Isoflavonoids (berries)", "Curcumin (legumes), Catechins (berries), Anthocyanins (turmeric), Isoflavonoids (tea)", "Limonene (tea), Menthol (turmeric), Ginkgolide (berries), Lycopene (legumes)"], "ans": 0, "catchup": "All four are major dietary phenolics: curcumin in turmeric, catechins in tea, anthocyanins in berries/purple grapes, and isoflavonoids (genistein, daidzein) in legumes."}, {"id": 73, "node": "07", "topic": "Plant-Microbial Interactions & Defence", "image": "images/n07-pti-eti.jpg", "q": "In this two-tiered plant immunity diagram, what are Tier 1 and Tier 2, and what does each recognize?", "options": ["Tier 1 is PTI (surface PRRs detecting conserved PAMPs/flagellin); Tier 2 is ETI (intracellular R proteins detecting pathogen effectors, often triggering HR)", "Tier 1 is ETI (surface PRRs detecting effectors); Tier 2 is PTI (intracellular R proteins detecting flagellin)", "Tier 1 is SAR (salicylic acid receptors); Tier 2 is ISR (beneficial root microbe receptors)", "Tier 1 is constitutive cuticle wax; Tier 2 is phytoanticipin release from vacuoles"], "ans": 0, "catchup": "PTI (Pattern-Triggered Immunity) uses surface PRRs to sense conserved PAMPs/MAMPs (like bacterial flagellin) for basal defence. ETI (Effector-Triggered Immunity) uses intracellular R proteins to detect pathogen effectors, triggering amplified defence/HR."}, {"id": 74, "node": "07", "topic": "Plant-Microbial Interactions & Defence", "image": "images/n07-sar-isr.jpg", "q": "In this side-by-side systemic immunity diagram, how do Pathway A and Pathway B differ in trigger and signalling?", "options": ["Pathway A is SAR (triggered by localized pathogen infection, mediated by salicylic acid); Pathway B is ISR (primed by beneficial root microbes like PGPR/Trichoderma, JA/ET-associated)", "Pathway A is ISR (triggered by leaf pathogens via jasmonates); Pathway B is SAR (triggered by PGPR via salicylic acid)", "Pathway A is constitutive defence (pre-formed); Pathway B is hypersensitive cell death (HR)", "Both pathways require localized viral necrosis and rely exclusively on salicylic acid"], "ans": 0, "catchup": "SAR = localized pathogen infection (e.g., TMV, P. syringae) -> salicylic acid (SA) -> long-lasting systemic protection. ISR = beneficial root microbes (PGPR, Trichoderma) -> JA/ET priming for faster, stronger future responses."}, {"id": 75, "node": "07", "topic": "Plant-Microbial Interactions & Defence", "q": "Which pairing accurately distinguishes the rhizosphere, phyllosphere, and endosphere colonization niches?", "options": ["Rhizosphere: soil around roots rich in exudates; Phyllosphere: above-ground external surfaces; Endosphere: internal root/stem/leaf tissues", "Rhizosphere: internal root cortex; Phyllosphere: soil around roots; Endosphere: waxy leaf surface", "Rhizosphere: leaf vascular bundles; Phyllosphere: internal seed tissues; Endosphere: root-surrounding soil", "Rhizosphere: above-ground flowers; Phyllosphere: root hairs; Endosphere: atmospheric zone around stomata"], "ans": 0, "catchup": "Rhizosphere = root-zone soil fueled by root exudates (sugars, amino/organic acids); Phyllosphere = exposed above-ground surfaces (UV/humidity fluctuations); Endosphere = internal tissues colonized by endophytes."}, {"id": 76, "node": "07", "topic": "Plant-Microbial Interactions & Defence", "q": "Which pair correctly separates constitutive (pre-formed) biochemical defences from induced (post-attack) biochemical defences?", "options": ["Constitutive: Phytoanticipins (pre-formed phenolics, tannins, saponins); Induced: Phytoalexins (de novo antimicrobials like pisatin) & PR proteins", "Constitutive: Phytoalexins (pisatin) & HR; Induced: Waxy cuticle & trichomes", "Constitutive: PR proteins (chitinases, glucanases); Induced: Pre-formed saponins & bark", "Constitutive: Tyloses & abscission layers; Induced: Pre-formed cell wall cellulose"], "ans": 0, "catchup": "Phytoanticipins are already present before attack (constitutive). Phytoalexins (e.g., pisatin in pea), PR proteins (chitinases, glucanases), protease inhibitors, and HR are synthesized/activated only after attack (induced)."}, {"id": 77, "node": "07", "topic": "Plant-Microbial Interactions & Defence", "q": "What are tyloses in induced structural plant defence?", "options": ["Balloon-like cellular outgrowths formed inside xylem vessels after infection to physically block vascular pathogen spread", "Pre-formed waxy surface hairs that deter chewing insects on young leaves", "Antimicrobial enzymes secreted into the rhizosphere to lyse fungal cell walls", "Specialized cork pores that open at night for CAM gas exchange"], "ans": 0, "catchup": "Tyloses (and gums) are induced histological barriers that plug xylem vessels following vascular infection, physically preventing pathogens from spreading upward through the plant."}, {"id": 78, "node": "07", "topic": "Plant-Microbial Interactions & Defence", "q": "How does the Hypersensitive Response (HR) restrict biotrophic pathogens during Effector-Triggered Immunity?", "options": ["It triggers rapid, localized programmed cell death around the infection site to starve and halt pathogen spread", "It promotes rapid cell division around the lesion to dilute pathogen toxins", "It suppresses all salicylic acid synthesis to prevent systemic signalling", "It converts pathogenic bacteria into beneficial nitrogen-fixing endophytes"], "ans": 0, "catchup": "HR sacrifices a tight ring of host cells at the invasion point via programmed cell death, depriving biotrophic pathogens of living host tissue and arresting spread."}, {"id": 79, "node": "07", "topic": "Plant-Microbial Interactions & Defence", "q": "Which two enzymes are classic Pathogenesis-Related (PR) defence proteins induced during infection to degrade fungal cell walls?", "options": ["Chitinases and Glucanases", "Invertase and Hexokinase", "Myrosinase and Beta-glucosidase", "Transketolase and Transaldolase"], "ans": 0, "catchup": "Induced PR proteins include chitinases and glucanases, which hydrolyze chitin and beta-glucan structural polysaccharides in invading fungal cell walls."}, {"id": 80, "node": "07", "topic": "Plant-Microbial Interactions & Defence", "q": "Which common exam misconception about microbial ACC deaminase in beneficial endophytes/PGPR is FALSE?", "options": ["ACC deaminase is a plant hormone secreted by roots to stimulate fruit ripening", "ACC deaminase is a microbial enzyme that cleaves ACC (the precursor of ethylene)", "ACC deaminase lowers stress-induced ethylene levels in host plants", "ACC deaminase helps plants tolerate abiotic and biotic stress"], "ans": 0, "catchup": "Exam trap: ACC deaminase is a microbial ENZYME—not a plant hormone! By degrading ACC (ethylene's precursor), it reduces excessive stress ethylene and promotes root/plant growth."}, {"id": 81, "node": "07", "topic": "Plant-Microbial Interactions & Defence", "q": "Which statement accurately describes plant endophytes?", "options": ["Microbes residing inside internal plant tissues; not all are beneficial, though beneficial ones boost nutrient uptake and stress tolerance", "Microbes strictly restricted to external leaf surfaces that always cause systemic necrosis", "Obligate beneficial bacteria only; fungi cannot exist as endophytes", "Pathogenic viruses that exclusively colonize the rhizosphere soil outside roots"], "ans": 0, "catchup": "Endophytes live inside internal tissues (endosphere) without necessarily causing disease—they include both bacteria and fungi, and while many are beneficial, not all endophytes are automatically beneficial."}, {"id": 82, "node": "07", "topic": "Plant-Microbial Interactions & Defence", "q": "What is the correct chronological 5-step sequence of plant pathogenesis?", "options": ["Arrival -> Attachment & entry -> Establishment & colonization -> Interference with host functions -> Symptoms & spread", "Attachment & entry -> Arrival -> Symptoms & spread -> Colonization -> Interference", "Arrival -> Colonization -> Attachment & entry -> Symptoms -> Interference", "Symptoms & spread -> Arrival -> Attachment -> Interference -> Colonization"], "ans": 0, "catchup": "Pathogenesis progresses sequentially: (1) Arrival -> (2) Attachment & entry -> (3) Establishment & colonization -> (4) Interference with host functions -> (5) Visible symptoms & spread."}, {"id": 83, "node": "07", "topic": "Plant-Microbial Interactions & Defence", "q": "Which crop disease is accurately matched to its causal pathogen?", "options": ["Rice bacterial blight: Xanthomonas oryzae pv. oryzae; Wheat rust: Puccinia spp.; Tobacco mosaic: TMV", "Rice bacterial blight: Puccinia spp.; Wheat rust: Xanthomonas oryzae; Tobacco mosaic: Rhizobium", "Rice bacterial blight: Trichoderma spp.; Wheat rust: Colletotrichum gloeosporioides; Tobacco mosaic: Bacillus subtilis", "Rice bacterial blight: Pseudomonas fluorescens; Wheat rust: TMV; Tobacco mosaic: Puccinia spp."], "ans": 0, "catchup": "Memorize the three core disease models: Rice bacterial blight (Xanthomonas oryzae pv. oryzae), Wheat rust (Puccinia spp.), and Tobacco mosaic disease (Tobacco mosaic virus, TMV)."}, {"id": 84, "node": "07", "topic": "Plant-Microbial Interactions & Defence", "q": "Which trio correctly matches Biofertilizer, Bioherbicide, and Biocontrol Agent to their classic agricultural examples?", "options": ["Biofertilizer: Rhizobium; Bioherbicide: Colletotrichum gloeosporioides; Biocontrol Agent: Trichoderma spp.", "Biofertilizer: Trichoderma spp.; Bioherbicide: Rhizobium; Biocontrol Agent: Colletotrichum gloeosporioides", "Biofertilizer: Colletotrichum gloeosporioides; Bioherbicide: Trichoderma spp.; Biocontrol Agent: Rhizobium", "Biofertilizer: Xanthomonas oryzae; Bioherbicide: Pseudomonas fluorescens; Biocontrol Agent: Puccinia spp."], "ans": 0, "catchup": "Rhizobium fixes N2 as a biofertilizer; Colletotrichum gloeosporioides is a mycoherbicide controlling northern jointvetch in rice/soybean; Trichoderma spp. is a classic biocontrol fungus."}, {"id": 85, "node": "07", "topic": "Plant-Microbial Interactions & Defence", "q": "Which specific weed and crop system is controlled by the classic Colletotrichum gloeosporioides mycoherbicide, and what caveat applies to bioherbicides?", "options": ["Controls northern jointvetch in rice and soybean; not all bioherbicides act solely by living infection", "Controls wheat rust in maize; all bioherbicides strictly act as viral pathogens", "Controls bacterial blight in cassava; bioherbicides kill weeds exclusively by releasing HCN", "Controls broadleaf weeds in sugarcane; all bioherbicides are synthetic auxin analogs"], "ans": 0, "catchup": "Colletotrichum gloeosporioides targets northern jointvetch in rice and soybean. Note the exam nuance: not every bioherbicide works by direct infection (some act via microbial phytotoxins)."}, {"id": 86, "node": "07", "topic": "Plant-Microbial Interactions & Defence", "q": "Which pair of beneficial microbes is classically associated with triggering Induced Systemic Resistance (ISR) from the rhizosphere?", "options": ["PGPR (Pseudomonas fluorescens, Bacillus subtilis) and beneficial fungi (Trichoderma spp.)", "Tobacco mosaic virus (TMV) and Pseudomonas syringae", "Xanthomonas oryzae and Puccinia spp.", "Colletotrichum gloeosporioides and virulent oomycetes"], "ans": 0, "catchup": "ISR is primed by beneficial root colonizers—specifically PGPR (P. fluorescens, B. subtilis) and Trichoderma spp. By contrast, TMV and P. syringae are pathogens that trigger SA-dependent SAR."}, {"id": 87, "node": "07", "topic": "Plant-Microbial Interactions & Defence", "q": "What does 'priming' mean in the context of PGPR-triggered Induced Systemic Resistance (ISR)?", "options": ["Preparing the whole plant to mount a faster and stronger defence response upon subsequent pathogen or pest attack", "Triggering immediate widespread leaf necrosis before any pathogen arrives", "Permanently shutting down photosynthesis to redirect ATP into lignin synthesis", "Eliminating all rhizosphere microbes so roots remain sterile"], "ans": 0, "catchup": "ISR does not waste energy running full-blown defence continuously; instead, it 'primes' the plant so that when a real pathogen or herbivore attacks later, defences activate much faster and stronger."}, {"id": 88, "node": "07", "topic": "Plant-Microbial Interactions & Defence", "q": "Why are root exudates (sugars, amino acids, organic acids) so important in shaping the rhizosphere microbiome?", "options": ["They act as nutrient and chemical signals secreted by roots to recruit and sustain beneficial bacteria and fungi", "They sterilize the soil immediately surrounding root hairs to block all microbial colonization", "They replace atmospheric CO2 as the main carbon source for leaf photosynthesis", "They directly dissolve mineral rock into gaseous ethylene"], "ans": 0, "catchup": "Roots actively secrete exudates (sugars, amino acids, organic acids) into the rhizosphere, fueling and recruiting beneficial PGPR, Rhizobium, and mycorrhizal fungi."}, {"id": 89, "node": "08", "topic": "Germplasm Conservation & Cryopreservation", "image": "images/n08-vitrification.jpg", "q": "Why does plunging untreated plant shoot tips directly into liquid nitrogen (-196°C) result in Outcome A rather than viable Outcome B?", "options": ["-196°C alone does not protect cells; survival requires cryoprotective agents (CPAs) + controlled dehydration/vitrification + validated warming to prevent lethal intracellular ice crystals", "Liquid nitrogen at -196°C is not cold enough to halt enzymatic degradation unless heated first", "Untreated cells spontaneously convert into calcium-alginate beads that suffocate meristems", "Intracellular ice forms only during storage at -196°C and never during cooling or thawing"], "ans": 0, "catchup": "Ultra-low temperature (-196°C) halts metabolism, but water inside untreated cells freezes into lethal jagged ice crystals. CPAs (DMSO, glycerol) + dehydration/vitrification + controlled thawing are mandatory."}, {"id": 90, "node": "08", "topic": "Germplasm Conservation & Cryopreservation", "image": "images/n08-methods.jpg", "q": "Using the carrier memory rule, which sequence correctly identifies Cryopreservation Methods A, B, and C?", "options": ["A: Encapsulation (alginate beads); B: Droplet-vitrification (micro-droplets on aluminium foil); C: Cryo-plate (microwells on aluminium plate)", "A: Droplet-vitrification; B: Cryo-plate; C: Encapsulation-dehydration", "A: Slow freezing; B: Encapsulation-vitrification; C: Droplet-vitrification", "A: Cryo-plate; B: Slow freezing; C: Encapsulation-dehydration"], "ans": 0, "catchup": "Quick rule: Encapsulation = calcium-alginate beads (A); Droplet-vitrification = micro-droplets on aluminium foil strips (B); Cryo-plate = tissues fixed in microwells on an aluminium plate (C)."}, {"id": 91, "node": "08", "topic": "Germplasm Conservation & Cryopreservation", "q": "How does classic 'slow freezing' protect plant cells before transfer into liquid nitrogen?", "options": ["Gradual controlled cooling induces extracellular ice formation, osmotically drawing water out of cells so lethal intracellular ice does not form", "Gradual cooling converts cellular water directly into a glassy amorphous solid without any ice anywhere", "Slow cooling increases intracellular water volume to dilute toxic CPAs", "Slow freezing dries shoot tips inside a 60°C oven before immersion"], "ans": 0, "catchup": "In slow freezing, controlled cooling triggers ice outside the cells first. That raises extracellular solute concentration, osmotically dehydrating the cell interior before liquid-nitrogen immersion."}, {"id": 92, "node": "08", "topic": "Germplasm Conservation & Cryopreservation", "q": "What is the exact physical definition of vitrification in plant cryopreservation?", "options": ["Ultra-rapid cooling of a concentrated CPA-dehydrated cellular solution directly into a non-crystalline, glass-like amorphous solid without ice crystals", "Gradual freezing of extracellular water into large hexagonal crystals around intact cell walls", "Encapsulating somatic embryos in sodium alginate for immediate greenhouse sowing", "Thawing frozen germplasm slowly at 4°C over 24 hours to allow controlled recrystallization"], "ans": 0, "catchup": "Vitrification ('turning to glass') uses concentrated vitrification CPAs + ultra-rapid cooling so aqueous cell contents solidify into an amorphous glassy state—bypassing ice crystal nucleation entirely."}, {"id": 93, "node": "08", "topic": "Germplasm Conservation & Cryopreservation", "q": "What is the difference between a V cryo-plate and a D cryo-plate protocol?", "options": ["V cryo-plate dehydrates tissues using a vitrification CPA solution; D cryo-plate dehydrates tissues by physical air/silica drying", "V cryo-plate uses vacuum ovens; D cryo-plate uses DMSO liquid baths only", "V cryo-plate is restricted to viruses; D cryo-plate is restricted to dicot seeds", "V cryo-plate cools slowly at 1°C/min; D cryo-plate does not use liquid nitrogen"], "ans": 0, "catchup": "Both fix tissues in alginate inside aluminium microwells for ultra-fast, uniform heat transfer: V cryo-plate uses Vitrification solution, while D cryo-plate uses physical Drying."}, {"id": 94, "node": "08", "topic": "Germplasm Conservation & Cryopreservation", "q": "What is the correct 6-stage general workflow for plant cryopreservation?", "options": ["Selection -> Preparation (preculture) -> Cryoprotection -> Storage (-196°C) -> Warming (thawing) -> Regeneration", "Selection -> Storage (-196°C) -> Cryoprotection -> Preparation -> Warming -> Regeneration", "Preparation -> Selection -> Warming -> Cryoprotection -> Storage -> Regeneration", "Selection -> Cryoprotection -> Regeneration -> Storage -> Preparation -> Warming"], "ans": 0, "catchup": "Six-stage sequence: (1) Selection (healthy shoot tips/meristems) -> (2) Preparation/preculture -> (3) Cryoprotection -> (4) Storage at -196°C -> (5) Controlled warming -> (6) Post-thaw regeneration."}, {"id": 95, "node": "08", "topic": "Germplasm Conservation & Cryopreservation", "q": "Why is cryopreservation indispensable for crops such as banana, potato, and cassava compared with orthodox seed crops?", "options": ["They are vegetatively (clonally) propagated crops whose elite genotypes cannot be conserved true-to-type via orthodox dry seeds", "Their seeds require temperatures above 50°C to stay viable in standard genebanks", "Cryopreservation induces beneficial mutations that create brand-new disease resistance traits during storage", "They lack meristematic shoot tips and can only be stored as whole mature tubers"], "ans": 0, "catchup": "Clonal crops (banana, potato, cassava) don't breed true from orthodox seeds (or are seedless/recalcitrant). Also remember the exam trap: cryopreservation PRESERVES existing traits—it does not create new ones."}, {"id": 96, "node": "08", "topic": "Germplasm Conservation & Cryopreservation", "q": "Which international crop cryopreservation case study is accurately matched to its tissue/method and institution?", "options": ["Potato shoot tips: CIP (Peru); Banana shoot tips/meristems: Leuven (Belgium); Apple dormant buds (grafting recovery): USDA (USA); Cassava shoot tips: CIAT (Colombia)", "Potato shoot tips: CIAT (Colombia); Banana: USDA (USA); Apple dormant buds: CIP (Peru); Cassava: Leuven (Belgium)", "Potato dormant buds: Leuven (Belgium); Banana: CIP (Peru); Apple shoot tips: CIAT (Colombia); Cassava: USDA (USA)", "Potato: USDA (USA); Banana: CIAT (Colombia); Apple: Leuven (Belgium); Cassava: CIP (Peru)"], "ans": 0, "catchup": "Memorize the 4 landmark genebank pairings: Potato -> CIP (Peru), Banana -> Leuven (Belgium), Apple dormant buds + grafting -> USDA (USA), Cassava -> CIAT (Colombia), plus Sugarcane (experimental incl. V cryo-plate)."}, {"id": 97, "node": "08", "topic": "Germplasm Conservation & Cryopreservation", "q": "Which pair of chemicals represents classic cryoprotective agents (CPAs) used to reduce ice nucleation and osmotic shock?", "options": ["DMSO (dimethyl sulfoxide) and Glycerol", "Sodium hypochlorite and 70% Ethanol", "2,4-D and 6-BAP (benzyl adenine)", "Hexane and Acetonitrile"], "ans": 0, "catchup": "DMSO and glycerol are canonical CPAs that lower freezing injury, suppress ice nucleation, and stabilize membranes during cooling and recovery. NaOCl/EtOH are surface sterilants."}, {"id": 98, "node": "08", "topic": "Germplasm Conservation & Cryopreservation", "q": "Why is controlled, rapid warming (Step 5) just as critical as controlled cooling in vitrification-based cryopreservation?", "options": ["Slow or improper thawing allows the glassy vitrified matrix to undergo lethal ice recrystallization during recovery", "Rapid warming activates RuBisCO immediately inside liquid nitrogen tanks", "Slow thawing causes calcium-alginate beads to evaporate into toxic HCN", "Rapid warming is needed only to sterilize bacteria that survive at -196°C"], "ans": 0, "catchup": "During warming, passing too slowly through the critical freezing zone lets amorphous vitrified water recrystallize into sharp ice crystals—rupturing membranes right at recovery."}, {"id": 99, "node": "09", "topic": "Bioanalytical Techniques", "image": "images/n09-hplc.jpg", "q": "In this 7-component HPLC instrument schematic, what is highlighted Unit X positioned between the solvent reservoir and the high-pressure pump, and why is it essential?", "options": ["Degasser; removes dissolved air/gases from mobile-phase solvents to prevent pump bubbles and baseline noise", "Autosampler; vaporizes the liquid sample into carrier gas before column entry", "Mass analyzer; separates ions by mass-to-charge ratio (m/z) prior to pumping", "Column oven; cools the mobile phase to -196°C before injection"], "ans": 0, "catchup": "Unit 2 in an HPLC system is the Degasser. Removing dissolved gases prevents air bubbles inside the high-pressure pump (50–400+ bar; up to 1,400 bar in UHPLC) and eliminates noisy detector baselines."}, {"id": 100, "node": "09", "topic": "Bioanalytical Techniques", "image": "images/n09-lcms-gcms.jpg", "q": "Which analyte pairing correctly matches System A (LC-MS) and System B (GC-MS) in agricultural biotechnology?", "options": ["System A (LC-MS): non-volatile, polar, heat-sensitive compounds (hormones, phenolics, mycotoxins); System B (GC-MS): volatile, thermally stable compounds (aromas, essential oils)", "System A (LC-MS): volatile essential oils only; System B (GC-MS): heat-sensitive plant hormones and polar anthocyanins", "System A (GC-MS): polar proteins and intact starch; System B (LC-MS): volatile monoterpenes", "Both systems require samples to vaporize at 300°C without decomposition prior to m/z detection"], "ans": 0, "catchup": "LC-MS handles non-volatile, polar, or heat-labile analytes (auxins, ABA, phenolics, mycotoxins). GC-MS handles volatile, thermally stable analytes (aromas, essential oils, volatile pesticides)."}, {"id": 101, "node": "09", "topic": "Bioanalytical Techniques", "q": "In Reversed-Phase HPLC (RP-HPLC)—the most common HPLC mode—what are the stationary phase, mobile phase, and elution order?", "options": ["Non-polar stationary phase (C18/C8 silica) + polar mobile phase (water/acetonitrile/methanol); polar compounds elute FIRST", "Polar stationary phase (bare silica) + non-polar mobile phase (hexane); polar compounds elute FIRST", "Non-polar stationary phase (C18) + non-polar mobile phase (chloroform); hydrophobic compounds elute FIRST", "Porous inert stationary phase + buffered water; smallest molecules always elute FIRST"], "ans": 0, "catchup": "RP-HPLC reverses normal phase: non-polar C18/C8 stationary phase retains hydrophobic molecules longer, while the polar mobile phase carries polar analytes out FIRST."}, {"id": 102, "node": "09", "topic": "Bioanalytical Techniques", "q": "How does Normal-Phase HPLC (NP-HPLC) differ from Reversed-Phase HPLC in stationary phase and elution order?", "options": ["Uses a polar stationary phase (bare silica) and non-polar mobile phase (hexane/chloroform), so non-polar compounds elute first and polar ones are retained longer", "Uses a C18 non-polar column and pure water, so non-polar compounds elute first", "Separates strictly by electrostatic charge using an anion-exchange resin", "Separates strictly by molecular weight using inert porous beads"], "ans": 0, "catchup": "NP-HPLC uses polar bare silica + non-polar organic solvents (hexane, heptane, chloroform). Polar analytes stick strongly to silica, so non-polar compounds elute first."}, {"id": 103, "node": "09", "topic": "Bioanalytical Techniques", "q": "In Size-Exclusion Chromatography (SEC / GPC), why do LARGER molecules elute faster from the column than smaller molecules?", "options": ["Larger molecules are excluded from the tiny matrix pores and travel straight through the interstitial path, whereas smaller molecules enter pores and take a longer path", "Larger molecules bind more tightly to C18 hydrophobic chains and are pushed faster by high pressure", "Smaller molecules carry a stronger positive charge and stick electrostatically to bare silica", "Larger molecules vaporize faster inside the heated column oven"], "ans": 0, "catchup": "Classic exam trap: in SEC/GPC, BIGGER molecules come out FIRST because they bypass the internal bead pores; smaller molecules diffuse into the pores and get delayed."}, {"id": 104, "node": "09", "topic": "Bioanalytical Techniques", "q": "Which HPLC separation mode relies on highly specific biological recognition such as antigen-antibody or enzyme-substrate binding?", "options": ["Affinity chromatography", "Ion-exchange chromatography", "Size-exclusion chromatography (SEC)", "Normal-phase chromatography (NP-HPLC)"], "ans": 0, "catchup": "Affinity chromatography immobilizes a specific biological ligand on the stationary phase to selectively capture its complementary target (antigen-antibody, enzyme-substrate, receptor-ligand)."}, {"id": 105, "node": "09", "topic": "Bioanalytical Techniques", "q": "When stepping up from low power (4x/10x) to a high-power objective on a compound light microscope, which focusing rule prevents crushing the slide?", "options": ["Use the fine adjustment knob ONLY at high power after establishing initial focus with coarse adjustment at low power", "Use the coarse adjustment knob rapidly at high power while closing the diaphragm fully", "Remove the coverslip before rotating to the high-power objective", "Start focusing directly at 100x oil immersion using the coarse knob"], "ans": 0, "catchup": "Standard 7-step microscopy rule: locate and focus with coarse then fine adjustment at low power (4x/10x), then switch to high power and touch ONLY the fine adjustment knob."}, {"id": 106, "node": "09", "topic": "Bioanalytical Techniques", "q": "What spectral wavelength range does a standard UV-Visible spectrophotometer cover, and what quantitative law relates absorbance to analyte concentration?", "options": ["190–800 nm (UV: 190–400 nm; Visible: 400–700 nm); Beer-Lambert law", "10–100 nm (X-ray) and 1000–5000 nm (IR); Arnon-Stout law", "400–700 nm only; Chemiosmotic law", "50–400 bar; Retention factor (Rf) law"], "ans": 0, "catchup": "UV-Vis spectrophotometers span 190–800 nm (UV 190–400 nm, Visible 400–700 nm) and quantify liquid-solution analytes (like chlorophyll concentration) using the Beer-Lambert law."}, {"id": 107, "node": "09", "topic": "Bioanalytical Techniques", "q": "How does Thin-Layer Chromatography (TLC) separate leaf pigments on a silica gel plate?", "options": ["By differential migration governed by each pigment's affinity for the stationary phase (silica gel) versus the climbing liquid mobile phase (solvent), expressed via Rf values", "By pumping pigments at 400 bar through a C18 stainless-steel column", "By ionizing pigments in a vacuum chamber and sorting them by mass-to-charge ratio (m/z)", "By measuring light absorbance at 680 nm through a liquid cuvette"], "ans": 0, "catchup": "TLC separates spotted mixtures across a thin silica gel stationary phase using a rising solvent mobile phase; compounds partition differently and are compared by their Rf (retention factor) values."}, {"id": 108, "node": "09", "topic": "Bioanalytical Techniques", "q": "What is the fundamental operating principle of a Mass Spectrometer (MS) when coupled to LC or GC?", "options": ["Ionizes separated molecules, sorts ions according to their mass-to-charge ratio (m/z), and records a mass spectrum for definitive identification and quantification", "Measures optical magnification of cellular structures through transmitted visible light", "Separates charged amino acids exclusively on a silica TLC plate without ionization", "Measures only fluorescence intensity at fixed 400 nm wavelength without ionizing analytes"], "ans": 0, "catchup": "MS ionizes analytes leaving the LC or GC column and separates those ions strictly by mass-to-charge ratio (m/z), producing a structural fingerprint (mass spectrum) for exact ID and quantification."}, {"id": 109, "node": "09", "topic": "Bioanalytical Techniques", "q": "What typical operating pressure range distinguishes conventional HPLC pumps from ultra-high-performance UHPLC systems?", "options": ["HPLC operates at 50–400+ bar, whereas UHPLC reaches up to 1,400 bar", "HPLC operates at 1–5 bar, whereas UHPLC reaches 15 bar", "HPLC operates at 190–800 nm, whereas UHPLC reaches 1,400 nm", "Both HPLC and UHPLC operate solely by gravity-fed capillary action at 1 bar"], "ans": 0, "catchup": "Tightly packed micro-particle columns require high pressure: 50–400+ bar in standard HPLC and up to 1,400 bar in UHPLC for faster, higher-resolution separations."}, {"id": 110, "node": "09", "topic": "Bioanalytical Techniques", "q": "On an HPLC chromatogram, which two peak features are used for qualitative identification versus quantitative concentration measurement?", "options": ["Retention time identifies the compound (qualitative); peak area determines concentration (quantitative)", "Peak area identifies the compound; baseline noise determines concentration", "Solvent volume identifies the compound; pump pressure determines concentration", "Retention time determines concentration; column length identifies the compound"], "ans": 0, "catchup": "Under fixed HPLC conditions, a compound's retention time (x-axis) acts as its qualitative signature, while peak area (integrated signal) is proportional to its quantity/concentration."}, {"id": 111, "node": "09", "topic": "Bioanalytical Techniques", "q": "Which agricultural contaminant class—being polar, non-volatile, and heat-sensitive—is routinely analyzed by LC-MS/MS rather than GC-MS?", "options": ["Mycotoxins and polar plant hormones (auxins, ABA)", "Volatile floral fragrance esters and citrus peel limonene", "Gaseous ethylene (C2H4) from ripening fruit chambers", "Atmospheric CO2 and O2 gas ratios inside leaf stomata"], "ans": 0, "catchup": "Mycotoxins, plant hormones (IAA, ABA), and polar phenolics decompose or won't vaporize cleanly in a hot GC injector, making LC-MS/MS the gold standard."}, {"id": 112, "node": "09", "topic": "Bioanalytical Techniques", "q": "Which HPLC separation mode separates amino acids and proteins based on electrostatic attraction to a charged stationary-phase matrix?", "options": ["Ion-exchange chromatography", "Reversed-phase chromatography (RP-HPLC)", "Size-exclusion chromatography (SEC)", "Normal-phase chromatography (NP-HPLC)"], "ans": 0, "catchup": "Ion-exchange chromatography uses a charged column matrix and buffered aqueous mobile phase to separate ions, amino acids, and proteins by net surface charge."}, {"id": 113, "node": "10", "topic": "Plant Tissue Culture & Applications", "image": "images/n10-organogenesis.jpg", "q": "According to Skoog & Miller's hormonal morphogenesis principle, which auxin-to-cytokinin ratios produce Ratio 1 (roots), Ratio 2 (callus), and Ratio 3 (shoots)?", "options": ["Ratio 1: High auxin : low cytokinin (rhizogenesis); Ratio 2: Balanced auxin : cytokinin (callus); Ratio 3: High cytokinin : low auxin (caulogenesis)", "Ratio 1: High cytokinin : low auxin; Ratio 2: Zero hormones; Ratio 3: High auxin : low cytokinin", "Ratio 1: High ABA : low GA; Ratio 2: High ethylene; Ratio 3: High auxin : low cytokinin", "Ratio 1: Balanced auxin : cytokinin; Ratio 2: High auxin : low cytokinin; Ratio 3: High ABA : low auxin"], "ans": 0, "catchup": "Skoog & Miller (1957): High auxin:cytokinin -> roots (rhizogenesis); Balanced -> undifferentiated callus; High cytokinin:auxin -> shoots (caulogenesis)."}, {"id": 114, "node": "10", "topic": "Plant Tissue Culture & Applications", "image": "images/n10-embryogenesis.jpg", "q": "Identify the correct developmental sequence (Stages 1 to 4) of dicot somatic embryogenesis shown above, and its defining polarity.", "options": ["Globular -> Heart-shaped -> Torpedo -> Cotyledonary; somatic embryos are BIPOLAR (both shoot and root poles without fertilization)", "Torpedo -> Globular -> Heart-shaped -> Cotyledonary; somatic embryos are UNIPOLAR like shoots", "Callus -> Rhizogenesis -> Caulogenesis -> Acclimatization; structures are unipolar", "Globular -> Cotyledonary -> Heart-shaped -> Torpedo; formed strictly via zygotic pollination"], "ans": 0, "catchup": "Dicot somatic embryogenesis progresses Globular -> Heart -> Torpedo -> Cotyledonary. Crucially, somatic embryos are BIPOLAR (having both shoot and root meristems), unlike unipolar shoots/roots from organogenesis."}, {"id": 115, "node": "10", "topic": "Plant Tissue Culture & Applications", "q": "Which historical milestone trio is accurately matched to its pioneers and year?", "options": ["Haberlandt (1902): conceptual founder of PTC; Skoog & Miller (1957): auxin-cytokinin ratio; Murashige & Skoog (1962): MS medium", "Murashige & Skoog (1902): MS medium; Haberlandt (1957): somaclonal variation; Skoog & Miller (1962): synthetic seeds", "Larkin & Scowcroft (1902): totipotency; Haberlandt (1957): MS medium; Skoog & Miller (1981): B5 medium", "Skoog & Miller (1902): founder of PTC; Haberlandt (1957): auxin-cytokinin ratio; Larkin & Scowcroft (1962): MS medium"], "ans": 0, "catchup": "Timeline to lock in: Haberlandt (1902, PTC concept) -> Skoog & Miller (1957, auxin:cytokinin control) -> Murashige & Skoog (1962, MS medium) -> Larkin & Scowcroft (1981, somaclonal variation)."}, {"id": 116, "node": "10", "topic": "Plant Tissue Culture & Applications", "q": "What is cellular totipotency, and which type of plant cell can express it in vitro?", "options": ["The capacity of a living, nucleated plant cell to dedifferentiate, divide, and regenerate into a complete fertile plant under aseptic in vitro conditions", "The ability of dead lignified xylem vessels to sprout roots when soaked in 2,4-D", "The irreversible specialization of leaf guard cells that prevents division in culture", "The genetic mutation rate triggered exclusively by liquid nitrogen storage"], "ans": 0, "catchup": "Totipotency requires a living, nucleated plant cell capable of dedifferentiating and reprogramming into an entire organism under appropriate nutrient and hormonal cues."}, {"id": 117, "node": "10", "topic": "Plant Tissue Culture & Applications", "q": "Which set of standard environmental parameters is used for routine plant tissue culture incubation?", "options": ["Temperature 25 ± 2°C; pre-autoclave pH 5.6–5.8; photoperiod 16 h light / 8 h dark", "Temperature 37 ± 2°C; pre-autoclave pH 7.4–7.8; photoperiod 24 h dark", "Temperature 15 ± 2°C; pre-autoclave pH 4.0–4.2; photoperiod 8 h light / 16 h dark", "Temperature 25 ± 2°C; pre-autoclave pH 8.5–9.0; photoperiod 12 h light / 12 h dark"], "ans": 0, "catchup": "Standard PTC room settings: 25 ± 2°C, medium pH adjusted to 5.6–5.8 before autoclaving, and a 16 h light / 8 h dark photoperiod on MS or Gamborg's B5 medium with sucrose."}, {"id": 118, "node": "10", "topic": "Plant Tissue Culture & Applications", "q": "Which common statement about callus formation in plant tissue culture is a classic exam TRAP (FALSE)?", "options": ["An intervening callus phase is strictly mandatory before any explant can regenerate shoots, roots, or embryos", "Callus is a proliferating mass of relatively unorganized cells often induced by 2,4-D", "Direct organogenesis and direct somatic embryogenesis regenerate structures without callus, preserving higher genetic uniformity", "Indirect regeneration through callus carries a higher risk of somaclonal variation"], "ans": 0, "catchup": "Key exam rule: Callus is NOT mandatory for plant regeneration! Direct organogenesis and direct somatic embryogenesis bypass callus and minimize off-type somaclonal variation."}, {"id": 119, "node": "10", "topic": "Plant Tissue Culture & Applications", "q": "During the 9-step explant preparation workflow, which chemical agents are used in Step 7 (aseptic surface sterilization), and what immediately follows in Step 8?", "options": ["Brief 70% ethanol and/or sodium hypochlorite (NaOCl), followed immediately by multiple sterile distilled water rinses", "Concentrated hydrochloric acid for 1 hour, followed immediately by direct inoculation without rinsing", "DMSO and glycerol, followed immediately by immersion in liquid nitrogen", "Sodium alginate and CaCl2, followed immediately by autoclaving the live explant at 121°C"], "ans": 0, "catchup": "Surface sterilization uses brief 70% ethanol and/or NaOCl (bleach) to kill surface microbes without killing internal explant cells, followed by multiple sterile distilled water rinses to remove toxic residual sterilant."}, {"id": 120, "node": "10", "topic": "Plant Tissue Culture & Applications", "q": "In the 9-step explant preparation workflow, when is optional acid scarification (Step 6) used?", "options": ["Only for hard-coated seeds that resist water uptake and surface sterilization", "Routinely on all delicate leaf discs and meristem shoot tips", "On every callus subculture to stimulate 6-BAP uptake", "During Stage IV acclimatization to harden roots before soil transfer"], "ans": 0, "catchup": "Acid scarification is an optional pretreatment reserved specifically for hard-coated seeds—using it on soft leaf or shoot-tip explants would destroy the tissue."}, {"id": 121, "node": "10", "topic": "Plant Tissue Culture & Applications", "q": "How does hormonal regulation during somatic embryogenesis proceed from induction through maturation?", "options": ["Auxin (2,4-D) induces pro-embryogenic masses (PEMs) -> reducing/removing auxin allows embryo development -> ABA aids maturation and conversion", "High 6-BAP induces PEMs -> adding continuous high 2,4-D completes germination -> ethylene forces rooting", "ABA induces callus -> high 2,4-D drives cotyledonary maturation -> gibberellins arrest embryo polarity", "No hormones are used in induction; 2,4-D is added only at the cotyledonary stage"], "ans": 0, "catchup": "Somatic embryogenesis requires a hormone shift: 2,4-D triggers PEMs, then removing/lowering auxin lets embryos develop through globular-to-cotyledonary stages, while ABA promotes proper maturation."}, {"id": 122, "node": "10", "topic": "Plant Tissue Culture & Applications", "q": "Which sequence accurately lists all FIVE stages (Stages 0 to IV) of commercial micropropagation?", "options": ["Stage 0: Mother plant selection -> Stage I: Initiation/establishment -> Stage II: Multiplication -> Stage III: Rooting -> Stage IV: Acclimatization/hardening", "Stage 0: Callus induction -> Stage I: Rooting -> Stage II: Multiplication -> Stage III: Mother plant selection -> Stage IV: Cryopreservation", "Stage 0: Hardening -> Stage I: Multiplication -> Stage II: Sterilization -> Stage III: Rooting -> Stage IV: Indexing", "Stage 0: Mother plant selection -> Stage I: Rooting -> Stage II: Hardening -> Stage III: Initiation -> Stage IV: Multiplication"], "ans": 0, "catchup": "Micropropagation runs 0 -> IV: Stage 0 (clean mother stock) -> I (aseptic initiation) -> II (cytokinin-rich multiplication) -> III (auxin rooting) -> IV (gradual acclimatization/hardening)."}, {"id": 123, "node": "10", "topic": "Plant Tissue Culture & Applications", "q": "In commercial micropropagation, which PGR dominates Stage II (Multiplication) versus Stage III (Rooting)?", "options": ["Stage II uses cytokinin-rich medium (e.g., 6-BAP) for shoot proliferation; Stage III uses auxin-containing medium for rooting", "Stage II uses high auxin for shoot proliferation; Stage III uses high cytokinin for rooting", "Stage II uses ABA for shoot proliferation; Stage III uses ethylene for rooting", "Both Stage II and Stage III strictly require high 2,4-D to maintain undifferentiated callus"], "ans": 0, "catchup": "Stage II pushes rapid shoot multiplication with cytokinins (such as 6-BAP/benzyl adenine), while Stage III switches shoots to auxin-containing medium (or ex vitro rooting) to establish roots."}, {"id": 124, "node": "10", "topic": "Plant Tissue Culture & Applications", "q": "Why is Stage IV (Acclimatization / Hardening) essential before transferring in vitro plantlets to the field?", "options": ["Fragile in vitro plantlets grown at high humidity must be gradually adapted by lowering humidity and increasing light/ventilation so they survive greenhouse and field conditions", "In vitro plantlets must be dipped in 70% ethanol to remove agar before soil planting", "Plantlets must be kept in complete darkness for 30 days to induce somaclonal variation", "Hardening converts unipolar roots into bipolar somatic embryos inside soil"], "ans": 0, "catchup": "In vitro plantlets live in humid, sterile vessels with sucrose supplied. Stage IV washes off agar, starts them in substrate under high humidity, then gradually reduces humidity while raising light and airflow."}, {"id": 125, "node": "10", "topic": "Plant Tissue Culture & Applications", "q": "How are synthetic (artificial) seeds produced in plant biotechnology?", "options": ["Propagules (somatic embryos, shoot buds, or nodal segments) are mixed in sodium alginate and dropped into calcium chloride (CaCl2) to form protective nutrient gel beads", "Zygotic seeds are dipped in DMSO and stored permanently at -196°C in liquid nitrogen", "Callus cells are dried into powder and compressed with pure silica gel", "Pollen grains are coated with 2,4-D and sprayed directly onto greenhouse soil"], "ans": 0, "catchup": "Synthetic seeds encapsulate somatic embryos or shoot/nodal propagules by dropping sodium alginate + propagules into CaCl2—cross-linking into protective, nutrient-rich calcium-alginate hydrogel beads."}, {"id": 126, "node": "10", "topic": "Plant Tissue Culture & Applications", "q": "Who coined the term 'somaclonal variation' (1981), and how do its epigenetic causes differ from genetic causes?", "options": ["Larkin & Scowcroft (1981); epigenetic changes (DNA methylation, histone modification) alter gene ON/OFF expression without changing the DNA nucleotide sequence", "Skoog & Miller (1981); epigenetic changes always delete whole chromosomes while genetic changes never alter phenotype", "Murashige & Skoog (1981); epigenetic changes occur only in field-grown seeds and never in tissue culture", "Haberlandt (1981); epigenetic variation is strictly beneficial and can never produce off-types"], "ans": 0, "catchup": "Larkin & Scowcroft (1981) coined somaclonal variation. It arises from both genetic mutations and epigenetic marks (DNA methylation, histone changes that toggle gene expression without altering DNA sequence)—and can be useful (stress resistance) or unwanted (off-types)."}, {"id": 127, "node": "10", "topic": "Plant Tissue Culture & Applications", "q": "Which plant tissue culture application eliminates systemic viruses from elite clonal crops like potato, banana, strawberry, and sweet potato?", "options": ["Meristem / shoot-tip culture combined with diagnostic indexing", "Prolonged indirect callus subculturing with high 2,4-D", "Acid scarification of mature tubers followed by dark incubation", "Encapsulation of whole infected leaves in CaCl2 beads"], "ans": 0, "catchup": "Apical meristems divide faster than many viruses can invade and lack mature vascular connections—so excising tiny meristem/shoot tips + diagnostic indexing yields certified virus-free planting stock."}, {"id": 128, "node": "10", "topic": "Plant Tissue Culture & Applications", "q": "Which trio of high-value commercial secondary metabolites is classically produced via plant cell/organ cultures and bioreactors?", "options": ["Paclitaxel, Shikonin, and Ginsenosides", "Chlorophyll a, RuBP, and 3-PGA", "Sodium alginate, Calcium chloride, and Agar", "Urease, Nitrate reductase, and Invertase"], "ans": 0, "catchup": "Classic commercial plant tissue culture / bioreactor phytochemicals: Paclitaxel (anticancer), Shikonin (pigment/antimicrobial), and Ginsenosides (medicinal)."}, {"id": 129, "node": "10", "topic": "Plant Tissue Culture & Applications", "q": "Which synthetic cytokinin is the first-generation workhorse PGR widely used to stimulate shoot proliferation in plant tissue culture?", "options": ["6-BAP (6-benzylaminopurine / benzyl adenine)", "2,4-D (2,4-dichlorophenoxyacetic acid)", "DMSO (dimethyl sulfoxide)", "NaOCl (sodium hypochlorite)"], "ans": 0, "catchup": "6-BAP (benzyl adenine) is the classic synthetic cytokinin used for shoot multiplication (caulogenesis / Stage II), whereas 2,4-D is a synthetic auxin used for callus induction and somatic embryogenesis."}, {"id": 130, "node": "10", "topic": "Plant Tissue Culture & Applications", "q": "How do 'in vivo' wound-healing callus and 'in vitro' induced callus compare in plant biology?", "options": ["In vivo wounding triggers cell-cycle re-entry and lignin/suberin sealing; in vitro callus induction uses sterile explants on MS medium with PGRs (e.g., 2,4-D) for controlled reprogramming and subculturing", "In vivo callus forms only in hydroponic glass jars; in vitro callus forms only on bark exposed to rain", "In vivo callus requires synthetic 6-BAP sprays; in vitro callus requires viral infection to initiate", "In vivo and in vitro callus are both strictly non-dividing dead cork layers"], "ans": 0, "catchup": "In nature (in vivo), wounding triggers local cell division plus lignin/suberin sealing to close injury. In vitro PTC harnesses that same cellular plasticity on sterile MS medium + PGRs (like 2,4-D) for regeneration, transformation, and metabolite production."}];
+    const STORAGE_KEY = "mbb2005_mcq_state_v1";
+    const LETTERS = ["A", "B", "C", "D"];
+
+    let deck = [];
+    let currentIndex = 0;
+    let answeredMap = {}; // questionId -> { chosenOriginalIdx, optionOrder }
+    let activeScope = "ALL";
+
+    const startScreen = document.getElementById("startScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const doneScreen = document.getElementById("doneScreen");
+    const nodeFilter = document.getElementById("nodeFilter");
+    const shuffleToggle = document.getElementById("shuffleToggle");
+    const startBtn = document.getElementById("startBtn");
+    const resumeBtn = document.getElementById("resumeBtn");
+    const homeBtn = document.getElementById("homeBtn");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const topicTag = document.getElementById("topicTag");
+    const qImage = document.getElementById("qImage");
+    const qText = document.getElementById("qText");
+    const optionsGrid = document.getElementById("optionsGrid");
+    const catchupCard = document.getElementById("catchupCard");
+    const catchupBody = document.getElementById("catchupBody");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const doneSummary = document.getElementById("doneSummary");
+    const restartBtn = document.getElementById("restartBtn");
+    const backHomeBtn = document.getElementById("backHomeBtn");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          deckIds: deck.map(q => q.id),
+          currentIndex,
+          answeredMap,
+          activeScope
+        }));
+      } catch (e) {}
+    }
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.deckIds) || parsed.deckIds.length === 0) return null;
+        return parsed;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function showView(view) {
+      startScreen.style.display = view === "start" ? "flex" : "none";
+      quizScreen.style.display = view === "quiz" ? "flex" : "none";
+      doneScreen.style.display = view === "done" ? "flex" : "none";
+      if (view === "start") {
+        const saved = loadSavedState();
+        if (saved && Object.keys(saved.answeredMap || {}).length < saved.deckIds.length) {
+          const doneCount = Object.keys(saved.answeredMap || {}).length;
+          resumeBtn.textContent = `Resume Saved Session (${doneCount} / ${saved.deckIds.length} done)`;
+          resumeBtn.style.display = "block";
+        } else {
+          resumeBtn.style.display = "none";
+        }
+      }
+    }
+
+    function startNewSession() {
+      activeScope = nodeFilter.value;
+      const filtered = activeScope === "ALL"
+        ? BANK.slice()
+        : BANK.filter(q => q.node === activeScope);
+      deck = shuffleToggle.checked ? shuffleArray(filtered) : filtered;
+      currentIndex = 0;
+      answeredMap = {};
+      saveState();
+      showView("quiz");
+      renderQuestion();
+    }
+
+    function resumeSession() {
+      const saved = loadSavedState();
+      if (!saved) return startNewSession();
+      const byId = new Map(BANK.map(q => [q.id, q]));
+      deck = saved.deckIds.map(id => byId.get(id)).filter(Boolean);
+      if (deck.length === 0) return startNewSession();
+      currentIndex = Math.min(saved.currentIndex || 0, deck.length - 1);
+      answeredMap = saved.answeredMap || {};
+      activeScope = saved.activeScope || "ALL";
+      showView("quiz");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = deck[currentIndex];
+      const total = deck.length;
+      const doneCount = Object.keys(answeredMap).length;
+
+      progressText.textContent = `${doneCount} / ${total} done`;
+      progressFill.style.width = `${(doneCount / total) * 100}%`;
+      topicTag.textContent = `Node ${q.node} · ${q.topic}`;
+      qText.textContent = q.q;
+
+      if (q.image) {
+        qImage.src = q.image;
+        qImage.style.display = "block";
+      } else {
+        qImage.style.display = "none";
+        qImage.removeAttribute("src");
+      }
+
+      const existing = answeredMap[q.id];
+      const optionOrder = existing ? existing.optionOrder : shuffleArray([0, 1, 2, 3]);
+
+      optionsGrid.innerHTML = "";
+      optionOrder.forEach((origIdx, displayIdx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-box";
+        btn.type = "button";
+        btn.innerHTML = `<span class="opt-letter">${LETTERS[displayIdx]}</span><span>${q.options[origIdx]}</span>`;
+
+        if (existing) {
+          btn.disabled = true;
+          if (origIdx === q.ans) {
+            btn.classList.add("is-correct");
+          } else if (origIdx === existing.chosenOriginalIdx) {
+            btn.classList.add("is-wrong");
+          } else {
+            btn.classList.add("is-dimmed");
+          }
+        } else {
+          btn.addEventListener("click", () => handleAnswer(q, origIdx, optionOrder));
+        }
+
+        optionsGrid.appendChild(btn);
+      });
+
+      if (existing) {
+        catchupBody.textContent = q.catchup;
+        catchupCard.classList.add("visible");
+        nextBtn.textContent = currentIndex === total - 1 ? "Finish Set" : "Next Question";
+        prevBtn.style.display = currentIndex > 0 ? "block" : "none";
+      } else {
+        catchupCard.classList.remove("visible");
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleAnswer(q, chosenOrigIdx, optionOrder) {
+      answeredMap[q.id] = { chosenOriginalIdx: chosenOrigIdx, optionOrder };
+      saveState();
+
+      const total = deck.length;
+      const doneCount = Object.keys(answeredMap).length;
+      progressText.textContent = `${doneCount} / ${total} done`;
+      progressFill.style.width = `${(doneCount / total) * 100}%`;
+
+      const buttons = optionsGrid.querySelectorAll(".opt-box");
+      optionOrder.forEach((origIdx, displayIdx) => {
+        const btn = buttons[displayIdx];
+        btn.disabled = true;
+        if (origIdx === q.ans) {
+          btn.classList.add("is-correct");
+        } else if (origIdx === chosenOrigIdx) {
+          btn.classList.add("is-wrong");
+        } else {
+          btn.classList.add("is-dimmed");
+        }
+      });
+
+      catchupBody.textContent = q.catchup;
+      catchupCard.classList.add("visible");
+      nextBtn.textContent = currentIndex === total - 1 ? "Finish Set" : "Next Question";
+      prevBtn.style.display = currentIndex > 0 ? "block" : "none";
+
+      setTimeout(() => {
+        catchupCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 80);
+    }
+
+    startBtn.addEventListener("click", startNewSession);
+    resumeBtn.addEventListener("click", resumeSession);
+    homeBtn.addEventListener("click", () => showView("start"));
+    backHomeBtn.addEventListener("click", () => showView("start"));
+    restartBtn.addEventListener("click", startNewSession);
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        saveState();
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < deck.length - 1) {
+        currentIndex++;
+        saveState();
+        renderQuestion();
+      } else {
+        doneSummary.textContent = `You completed all ${deck.length} questions in this set. Jump back in anytime to keep the concepts fresh.`;
+        showView("done");
+      }
+    });
+
+    qImage.addEventListener("click", () => {
+      if (qImage.src) {
+        lightboxImg.src = qImage.src;
+        lightbox.classList.add("open");
+      }
+    });
+
+    lightbox.addEventListener("click", () => {
+      lightbox.classList.remove("open");
+    });
+
+    showView("start");
+  </script>
+</body>
+</html>
